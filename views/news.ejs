@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+<section class="page-hero hero-news"><div class="container">
+<h1>News & Updates</h1><p>Stay informed with the latest news and developments at Baines Intercare.</p>
+<div class="breadcrumb"><a href="/">Home</a> <i class="fas fa-chevron-right" style="font-size:.5rem;color:rgba(255,255,255,.3)"></i> <a href="/news">Information Centre</a> <i class="fas fa-chevron-right" style="font-size:.5rem;color:rgba(255,255,255,.3)"></i> <span>News</span></div>
+</div></section>
+<section class="section"><div class="container">
+<div class="news-grid">
+<% data.news.forEach(article => { %>
+<div class="news-card reveal">
+<div class="news-card-img"><img src="<%=article.image%>" alt="<%=article.title%>" loading="lazy"></div>
+<div class="news-card-body">
+<div class="news-card-date"><i class="fas fa-calendar-alt"></i> <%=new Date(article.date).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})%></div>
+<h3 class="news-card-title"><%=article.title%></h3>
+<p class="news-card-excerpt"><%=article.excerpt%></p>
+<p style="font-size:.88rem;color:var(--text-muted);line-height:1.7;margin-top:.8rem"><%=article.content%></p>
+</div></div>
+<% }) %>
+</div></div></section>
+<%- include('partials/footer') %>

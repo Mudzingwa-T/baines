@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title><%=data.site.fullName%> — <%=data.site.tagline%></title>
+<meta name="description" content="<%=data.site.description%>">
+<meta name="keywords" content="Baines Intercare, Medical Centre, Hospital, Harare, Zimbabwe, Healthcare">
+<meta property="og:title" content="<%=data.site.fullName%>"><meta property="og:description" content="<%=data.site.description%>">
+<link rel="icon" type="image/png" href="/images/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="/css/main.css">
+</head><body>
+<div class="top-bar"><div class="container top-bar-inner">
+<div class="top-left"><span><i class="fas fa-phone-alt"></i> <%=data.site.phone%></span><span><i class="fas fa-envelope"></i> <%=data.site.email%></span><span><i class="fas fa-map-marker-alt"></i> <%=data.site.address%></span></div>
+<div class="top-right"><a href="<%=data.site.facebook%>" target="_blank"><i class="fab fa-facebook-f"></i></a><a href="<%=data.site.twitter%>" target="_blank"><i class="fab fa-x-twitter"></i></a><a href="<%=data.site.linkedin%>" target="_blank"><i class="fab fa-linkedin-in"></i></a><a href="<%=data.site.instagram%>" target="_blank"><i class="fab fa-instagram"></i></a><a href="https://wa.me/<%=data.site.whatsapp.replace(/[^0-9]/g,'')%>" target="_blank" class="whatsapp-top"><i class="fab fa-whatsapp"></i></a></div>
+</div></div>
+<nav class="navbar" id="navbar"><div class="container nav-inner">
+<a href="/" class="nav-logo"><img src="/images/logo.png" alt="<%=data.site.name%>"></a>
+<button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+<ul class="nav-menu" id="navMenu">
+<li><a href="/" class="<%=currentPath==='/'?'active':''%>">Home</a></li>
+<li class="has-dropdown"><a href="/about" class="<%=currentPath.startsWith('/about')?'active':''%>">About <i class="fas fa-chevron-down"></i></a>
+<ul class="dropdown"><li><a href="/about"><i class="fas fa-info-circle"></i> About Us</a></li><li><a href="/about/management"><i class="fas fa-users-cog"></i> Management</a></li><li><a href="/gallery"><i class="fas fa-images"></i> Gallery</a></li></ul></li>
+<li class="has-dropdown"><a href="/departments" class="<%=currentPath.startsWith('/departments')?'active':''%>">Departments <i class="fas fa-chevron-down"></i></a>
+<ul class="dropdown mega-drop"><% data.departments.slice(0,8).forEach(dept => { %><li><a href="/departments/<%=dept.id%>"><i class="fas <%=dept.icon%>"></i> <%=dept.title%></a></li><% }) %><li class="mega-all"><a href="/departments">View All Departments <i class="fas fa-arrow-right"></i></a></li></ul></li>
+<li><a href="/doctors" class="<%=currentPath==='/doctors'?'active':''%>">Doctors</a></li>
+<li class="has-dropdown"><a href="/news" class="<%=currentPath==='/news'||currentPath==='/events'?'active':''%>">Information Centre <i class="fas fa-chevron-down"></i></a>
+<ul class="dropdown"><li><a href="/news"><i class="fas fa-newspaper"></i> News & Updates</a></li><li><a href="/events"><i class="fas fa-calendar-alt"></i> Events</a></li></ul></li>
+<li><a href="/careers" class="<%=currentPath==='/careers'?'active':''%>">Careers</a></li>
+<li><a href="/contact" class="<%=currentPath==='/contact'?'active':''%>">Contact</a></li>
+<li class="nav-cta"><a href="/book" class="btn-book-nav"><i class="fas fa-calendar-check"></i> Book Appointment</a></li>
+</ul></div></nav>

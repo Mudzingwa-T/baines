@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Admin Login — Baines Intercare CMS</title>
+<link rel="icon" type="image/png" href="/images/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{--red:#DC2626;--dark:#111827;--text:#1F2937;--border:#E5E7EB;--white:#fff;--font:'Playfair Display',serif;--font2:'DM Sans',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font2);background:var(--dark);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem;position:relative;overflow:hidden}
+body::before{content:'';position:absolute;top:-50%;right:-30%;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(220,38,38,.08) 0%,transparent 70%)}
+body::after{content:'';position:absolute;bottom:-30%;left:-20%;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(220,38,38,.05) 0%,transparent 70%)}
+.login-card{background:var(--white);border-radius:16px;padding:2.5rem;width:100%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.3);position:relative;z-index:1;animation:fadeIn .6s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.login-logo{text-align:center;margin-bottom:2rem}
+.login-logo img{height:55px;margin-bottom:.8rem}
+.login-logo h1{font-family:var(--font);font-size:1.2rem;color:var(--text)}
+.login-logo p{font-size:.82rem;color:#6B7280}
+.fg{margin-bottom:1rem}
+.fg label{display:block;font-size:.8rem;font-weight:600;margin-bottom:.3rem;color:var(--text)}
+.fg input{width:100%;padding:.7rem 1rem;border:1.5px solid var(--border);border-radius:10px;font-family:var(--font2);font-size:.9rem;transition:.2s}
+.fg input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(220,38,38,.1)}
+.error{background:#FEE2E2;color:var(--red);padding:.6rem 1rem;border-radius:8px;font-size:.82rem;font-weight:600;margin-bottom:1rem;text-align:center}
+.btn-login{width:100%;padding:.75rem;background:var(--red);color:#fff;border:none;border-radius:10px;font-family:var(--font2);font-size:.95rem;font-weight:700;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.btn-login:hover{background:#B91C1C;transform:translateY(-2px);box-shadow:0 4px 15px rgba(220,38,38,.3)}
+.login-footer{text-align:center;margin-top:1.5rem;font-size:.78rem;color:#6B7280}
+.login-footer a{color:var(--red);font-weight:600}
+</style></head><body>
+<div class="login-card">
+<div class="login-logo">
+<img src="/images/logo.png" alt="Baines Intercare">
+<h1>Admin CMS</h1>
+<p>Sign in to manage Baines Intercare website</p>
+</div>
+<% if(error) { %><div class="error"><i class="fas fa-exclamation-circle"></i> <%=error%></div><% } %>
+<form method="POST" action="/admin/login">
+<div class="fg"><label>Username</label><input type="text" name="username" required autofocus placeholder="Enter username"></div>
+<div class="fg"><label>Password</label><input type="password" name="password" required placeholder="Enter password"></div>
+<button type="submit" class="btn-login"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+</form>
+<div class="login-footer"><a href="/">← Back to Website</a></div>
+</div>
+</body></html>

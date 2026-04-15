@@ -1,0 +1,472 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Admin CMS — Baines Intercare</title>
+<link rel="icon" type="image/png" href="/images/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<style>
+:root{--red:#DC2626;--red-dark:#B91C1C;--red-light:#FEE2E2;--red-50:#FEF2F2;--dark:#111827;--dark-800:#1F2937;--text:#1F2937;--muted:#6B7280;--border:#E5E7EB;--bg:#F9FAFB;--white:#fff;--green:#059669;--blue:#2563EB;--amber:#F59E0B;--r:12px;--font:'Playfair Display',serif;--font2:'DM Sans',sans-serif;--sw:260px}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:var(--font2);background:var(--bg);color:var(--text);display:flex;min-height:100vh}
+.sidebar{width:var(--sw);background:var(--dark);color:#fff;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;transition:.3s}
+.sb-logo{padding:1.2rem;display:flex;align-items:center;gap:.7rem;border-bottom:1px solid rgba(255,255,255,.06)}.sb-logo img{height:36px}.sb-logo span{font-family:var(--font);font-weight:700;font-size:1rem}.sb-logo small{display:block;font-size:.62rem;color:var(--muted);letter-spacing:.5px}
+.sb-sec{padding:.3rem 1.2rem;font-size:.6rem;font-weight:700;color:rgba(255,255,255,.22);text-transform:uppercase;letter-spacing:1.5px;margin-top:1rem}
+.sb-link{display:flex;align-items:center;gap:.7rem;padding:.55rem 1.2rem;color:rgba(255,255,255,.5);font-size:.84rem;text-decoration:none;transition:.15s;border-left:3px solid transparent;font-weight:500}.sb-link:hover{background:rgba(255,255,255,.04);color:#fff}.sb-link.active{background:rgba(220,38,38,.1);color:var(--red);border-left-color:var(--red);font-weight:600}.sb-link i{width:18px;text-align:center;font-size:.82rem}
+.sb-user{padding:.8rem 1.2rem;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:.7rem;margin-top:auto}.sb-av{width:34px;height:34px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.82rem}.sb-user span{font-size:.82rem;font-weight:600;display:block}.sb-user small{font-size:.68rem;color:var(--muted);display:block}
+.main{margin-left:var(--sw);flex:1}
+.tb{background:var(--white);padding:.75rem 1.5rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}.tb h1{font-family:var(--font);font-size:1.15rem;font-weight:700}.tb-act{display:flex;gap:.5rem}.tb-act a{color:var(--muted);text-decoration:none;font-size:.82rem;padding:.35rem .7rem;border-radius:8px;transition:.15s;font-weight:500}.tb-act a:hover{background:var(--red-50);color:var(--red)}
+.ct{padding:1.5rem}
+.dash-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-bottom:1.5rem}
+.dc{background:var(--white);border-radius:var(--r);padding:1.2rem;border:1px solid var(--border);transition:.2s}.dc:hover{box-shadow:0 4px 15px rgba(0,0,0,.06);transform:translateY(-2px)}.dc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem}.dc-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem}.dc-icon.r{background:var(--red-light);color:var(--red)}.dc-icon.b{background:#DBEAFE;color:var(--blue)}.dc-icon.g{background:#D1FAE5;color:var(--green)}.dc-icon.a{background:#FEF3C7;color:var(--amber)}.dc-lbl{font-size:.7rem;color:var(--muted);font-weight:500}.dc-val{font-family:var(--font);font-size:1.8rem;font-weight:800}.dc-sub{font-size:.72rem;color:var(--green);font-weight:600}
+.pnl{background:var(--white);border-radius:var(--r);border:1px solid var(--border);margin-bottom:1.2rem;overflow:hidden}.pnl-h{padding:.75rem 1.2rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}.pnl-h h3{font-family:var(--font);font-size:.95rem;font-weight:700}.pnl-b{padding:1.2rem}.cht{height:260px;position:relative}
+.fg{margin-bottom:.8rem}.fg label{display:block;font-size:.78rem;font-weight:600;margin-bottom:.25rem;color:var(--text)}.fg input,.fg textarea,.fg select{width:100%;padding:.55rem .8rem;border:1.5px solid var(--border);border-radius:8px;font-family:var(--font2);font-size:.85rem;transition:.15s;background:var(--white)}.fg input:focus,.fg textarea:focus,.fg select:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(220,38,38,.08)}.fr{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.fbtn{padding:.5rem 1.2rem;border:none;border-radius:8px;font-family:var(--font2);font-size:.84rem;font-weight:600;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:.4rem}.fbtn.r{background:var(--red);color:#fff}.fbtn.r:hover{background:var(--red-dark)}.fbtn.rd{background:#FEE2E2;color:var(--red)}.fbtn.o{background:transparent;border:1.5px solid var(--border);color:var(--text)}.fbtn.o:hover{border-color:var(--red);color:var(--red)}.fbtn.sm{padding:.3rem .7rem;font-size:.76rem}.factions{display:flex;gap:.5rem;margin-top:.8rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.82rem}.tbl th{background:var(--red-50);padding:.55rem .7rem;text-align:left;font-weight:600;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}.tbl td{padding:.55rem .7rem;border-bottom:1px solid var(--border)}.tbl tr:hover{background:var(--red-50)}
+.badge{display:inline-block;padding:.15rem .5rem;border-radius:20px;font-size:.68rem;font-weight:600}.badge.pending{background:#FEF3C7;color:#92400E}.badge.confirmed{background:#D1FAE5;color:var(--green)}.badge.completed{background:#DBEAFE;color:var(--blue)}.badge.cancelled{background:#FEE2E2;color:var(--red)}
+.toast{position:fixed;top:1rem;right:1rem;background:var(--green);color:#fff;padding:.7rem 1.4rem;border-radius:var(--r);font-size:.85rem;font-weight:600;z-index:9999;display:none;animation:sIn .3s;box-shadow:0 8px 25px rgba(5,150,105,.3)}@keyframes sIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+.empty{text-align:center;padding:2.5rem;color:var(--muted)}.empty i{font-size:1.8rem;display:block;margin-bottom:.5rem;opacity:.2}
+.ic{display:flex;align-items:center;gap:.8rem;padding:.7rem .9rem;background:var(--bg);border-radius:10px;border:1px solid var(--border);margin-bottom:.5rem;transition:.15s}.ic:hover{border-color:var(--red);background:var(--red-50)}.ic-info{flex:1;min-width:0}.ic-title{font-weight:600;font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ic-sub{font-size:.74rem;color:var(--muted)}.ic-acts{display:flex;gap:.3rem}.ic-acts button{padding:.3rem .55rem;border:none;border-radius:6px;font-size:.72rem;cursor:pointer;transition:.15s;font-weight:600}.be{background:#DBEAFE;color:var(--blue)}.be:hover{background:#BFDBFE}.bd{background:#FEE2E2;color:var(--red)}.bd:hover{background:#FECACA}
+.editor{display:none}.editor.show{display:block}
+@media(max-width:900px){.sidebar{display:none}.main{margin-left:0}.fr{grid-template-columns:1fr}.dash-cards{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div class="toast" id="toast"></div>
+<aside class="sidebar">
+<div class="sb-logo"><img src="/images/logo.png" alt="" style="filter:brightness(0) invert(1)"><div><span>Baines CMS</span><small>Admin Dashboard</small></div></div>
+<nav>
+<div class="sb-sec">Dashboard</div>
+<a href="/admin" class="sb-link <%=section==='overview'?'active':''%>"><i class="fas fa-th-large"></i> Overview</a>
+<a href="/admin/analytics" class="sb-link <%=section==='analytics'?'active':''%>"><i class="fas fa-chart-line"></i> Analytics</a>
+<div class="sb-sec">Content Management</div>
+<a href="/admin/site" class="sb-link <%=section==='site'?'active':''%>"><i class="fas fa-cog"></i> Site Settings</a>
+<a href="/admin/hero" class="sb-link <%=section==='hero'?'active':''%>"><i class="fas fa-images"></i> Hero Slider</a>
+<a href="/admin/departments" class="sb-link <%=section==='departments'?'active':''%>"><i class="fas fa-hospital"></i> Departments</a>
+<a href="/admin/doctors" class="sb-link <%=section==='doctors'?'active':''%>"><i class="fas fa-user-md"></i> Doctors</a>
+<a href="/admin/testimonials" class="sb-link <%=section==='testimonials'?'active':''%>"><i class="fas fa-quote-right"></i> Testimonials</a>
+<a href="/admin/news" class="sb-link <%=section==='news'?'active':''%>"><i class="fas fa-newspaper"></i> News</a>
+<a href="/admin/stats" class="sb-link <%=section==='stats'?'active':''%>"><i class="fas fa-hashtag"></i> Stats</a>
+<a href="/admin/partners" class="sb-link <%=section==='partners'?'active':''%>"><i class="fas fa-handshake"></i> Partners</a>
+<a href="/admin/events" class="sb-link <%=section==='events'?'active':''%>"><i class="fas fa-calendar-alt"></i> Events</a>
+<a href="/admin/careers" class="sb-link <%=section==='careers'?'active':''%>"><i class="fas fa-briefcase"></i> Careers</a>
+<a href="/admin/team" class="sb-link <%=section==='team'?'active':''%>"><i class="fas fa-users-cog"></i> Team</a>
+<div class="sb-sec">Operations</div>
+<a href="/admin/bookings" class="sb-link <%=section==='bookings'?'active':''%>"><i class="fas fa-calendar-check"></i> Bookings <% if(data.bookings.filter(b=>b.status==='pending').length>0){%><span class="badge pending" style="margin-left:auto"><%=data.bookings.filter(b=>b.status==='pending').length%></span><%}%></a>
+<a href="/admin/chat" class="sb-link <%=section==='chat'?'active':''%>"><i class="fas fa-comments"></i> Live Chat <% if(data.chatMessages.filter(m=>!m.replied).length>0){%><span class="badge pending" style="margin-left:auto"><%=data.chatMessages.filter(m=>!m.replied).length%></span><%}%></a>
+<a href="/admin/contacts" class="sb-link <%=section==='contacts'?'active':''%>"><i class="fas fa-envelope"></i> Contact Messages</a>
+<div class="sb-sec">System</div>
+<a href="/admin/maintenance" class="sb-link <%=section==='maintenance'?'active':''%>" <%if(data.site.maintenance){%>style="color:#F59E0B"<%}%>><i class="fas <%=data.site.maintenance?'fa-exclamation-triangle':'fa-toggle-off'%>"></i> Maintenance <%if(data.site.maintenance){%><span class="badge pending" style="margin-left:auto">ON</span><%}%></a>
+<a href="/admin/admins" class="sb-link <%=section==='admins'?'active':''%>"><i class="fas fa-user-shield"></i> Admins</a>
+<a href="/admin/password" class="sb-link <%=section==='password'?'active':''%>"><i class="fas fa-key"></i> Password</a>
+</nav>
+<div class="sb-user"><div class="sb-av"><%=adminName.charAt(0)%></div><div><span><%=adminName%></span><small><%=adminRole%></small></div></div>
+</aside>
+
+<div class="main"><div class="tb"><h1><i class="fas fa-<%=section==='overview'?'th-large':section==='analytics'?'chart-line':section==='bookings'?'calendar-check':'cog'%>" style="color:var(--red);margin-right:.4rem"></i> <%=section==='overview'?'Dashboard':section.charAt(0).toUpperCase()+section.slice(1)%></h1><div class="tb-act"><a href="/" target="_blank"><i class="fas fa-external-link-alt"></i> View Site</a><a href="/admin/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></div></div>
+<div class="ct">
+
+<!-- ========== OVERVIEW ========== -->
+<%if(section==='overview'){%>
+<!-- Live Clock Bar -->
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;padding:.6rem 1.2rem;background:var(--white);border-radius:var(--r);border:1px solid var(--border)">
+<div style="display:flex;align-items:center;gap:.6rem"><span style="width:8px;height:8px;background:#22c55e;border-radius:50%;display:inline-block;animation:pulse 2s infinite"></span><span style="font-size:.8rem;font-weight:600;color:var(--green)">System Online</span><span style="font-size:.78rem;color:var(--muted)" id="ovDate"></span></div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:var(--text)" id="ovClock">--:--:--</div>
+</div>
+<script>!function(){function u(){const n=new Date;const cl=document.getElementById('ovClock');const dt=document.getElementById('ovDate');if(cl)cl.textContent=n.toLocaleTimeString('en-GB');if(dt)dt.textContent=n.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}u();setInterval(u,1000)}()</script>
+<div class="dash-cards">
+<div class="dc"><div class="dc-top"><div class="dc-icon r"><i class="fas fa-calendar-check"></i></div><span class="dc-lbl">Bookings</span></div><div class="dc-val"><%=data.analytics?.bookings?.total||data.bookings.length%></div><span class="dc-sub"><i class="fas fa-arrow-up"></i> <%=data.bookings.filter(b=>b.status==='pending').length%> pending</span></div>
+<div class="dc"><div class="dc-top"><div class="dc-icon b"><i class="fas fa-users"></i></div><span class="dc-lbl">Patients</span></div><div class="dc-val"><%=data.analytics?.patients?.total||'8,945'%></div><span class="dc-sub" style="color:var(--muted)"><%=data.analytics?.patients?.new||234%> new</span></div>
+<div class="dc"><div class="dc-top"><div class="dc-icon a"><i class="fas fa-comments"></i></div><span class="dc-lbl">Messages</span></div><div class="dc-val"><%=data.chatMessages.filter(m=>!m.replied).length%></div><span class="dc-sub" style="color:var(--muted)"><%=data.chatMessages.length%> total</span></div>
+<div class="dc"><div class="dc-top"><div class="dc-icon g"><i class="fas fa-eye"></i></div><span class="dc-lbl">Views Today</span></div><div class="dc-val"><%=data.analytics?.pageViews?.slice(-1)[0]?.views||0%></div><span class="dc-sub">Live tracking</span></div>
+<div class="dc"><div class="dc-top"><div class="dc-icon r"><i class="fas fa-hospital"></i></div><span class="dc-lbl">Departments</span></div><div class="dc-val"><%=data.departments.length%></div><span class="dc-sub" style="color:var(--muted)">Active</span></div>
+<div class="dc"><div class="dc-top"><div class="dc-icon b"><i class="fas fa-user-md"></i></div><span class="dc-lbl">Doctors</span></div><div class="dc-val"><%=data.doctors.length%></div><span class="dc-sub" style="color:var(--muted)">On staff</span></div>
+</div>
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:1rem">
+<div class="pnl"><div class="pnl-h"><h3><i class="fas fa-chart-area" style="color:var(--red);margin-right:.3rem"></i> Page Views (14 Days)</h3></div><div class="pnl-b"><div class="cht"><canvas id="c1"></canvas></div></div></div>
+<div class="pnl"><div class="pnl-h"><h3><i class="fas fa-chart-pie" style="color:var(--blue);margin-right:.3rem"></i> Traffic Sources</h3></div><div class="pnl-b"><div class="cht"><canvas id="c2"></canvas></div></div></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+<div class="pnl"><div class="pnl-h"><h3><i class="fas fa-fire" style="color:var(--amber);margin-right:.3rem"></i> Top Pages</h3></div><div class="pnl-b"><table class="tbl"><thead><tr><th>Page</th><th>Views</th><th>Bounce</th></tr></thead><tbody><%(data.analytics?.topPages||[]).sort((a,b)=>b.views-a.views).slice(0,7).forEach(p=>{%><tr><td><code style="background:var(--red-50);padding:.1rem .4rem;border-radius:4px;font-size:.75rem"><%=p.page%></code></td><td><strong><%=p.views%></strong></td><td><%=p.bounce%></td></tr><%})%></tbody></table></div></div>
+<div class="pnl"><div class="pnl-h"><h3><i class="fas fa-hospital" style="color:var(--green);margin-right:.3rem"></i> Department Visits</h3></div><div class="pnl-b"><div class="cht"><canvas id="c3"></canvas></div></div></div>
+</div>
+<div class="pnl"><div class="pnl-h"><h3><i class="fas fa-calendar-check" style="color:var(--red);margin-right:.3rem"></i> Recent Bookings</h3></div><div class="pnl-b">
+<% if(data.bookings.length===0){ %><div class="empty"><i class="fas fa-calendar-alt"></i> No bookings yet</div><% } else { %>
+<table class="tbl"><thead><tr><th>Patient</th><th>Department</th><th>Date</th><th>Status</th></tr></thead><tbody>
+<%data.bookings.slice(-5).reverse().forEach(b=>{%><tr><td><strong><%=b.patientName%></strong><br><small style="color:var(--muted)"><%=b.patientEmail||''%></small></td><td><%=b.department%></td><td><%=b.preferredDate%> <%=b.preferredTime||''%></td><td><span class="badge <%=b.status%>"><%=b.status%></span></td></tr><%})%>
+</tbody></table><% } %>
+</div></div>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const pv=<%- JSON.stringify(data.analytics?.pageViews||[]) %>;
+const src=<%- JSON.stringify(data.analytics?.sources||[]) %>;
+const depts=<%- JSON.stringify(data.analytics?.departments||{}) %>;
+const ctx1=document.getElementById('c1').getContext('2d');
+const grad=ctx1.createLinearGradient(0,0,0,260);grad.addColorStop(0,'rgba(220,38,38,.2)');grad.addColorStop(1,'rgba(220,38,38,.01)');
+new Chart(ctx1,{type:'line',data:{labels:pv.slice(-14).map(d=>d.date.slice(5)),datasets:[{data:pv.slice(-14).map(d=>d.views),borderColor:'#DC2626',backgroundColor:grad,fill:true,tension:.4,pointRadius:4,pointBackgroundColor:'#DC2626',pointBorderColor:'#fff',pointBorderWidth:2,pointHoverRadius:6,borderWidth:2.5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#111827',padding:10,cornerRadius:8,displayColors:false}},scales:{y:{beginAtZero:true,grid:{color:'rgba(0,0,0,.04)',drawBorder:false}},x:{grid:{display:false}}},interaction:{intersect:false,mode:'index'}}});
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:src.map(s=>s.source),datasets:[{data:src.map(s=>s.visits),backgroundColor:['#DC2626','#111827','#2563EB','#25D366','#F59E0B'],borderWidth:0,hoverOffset:10}]},options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{position:'bottom',labels:{font:{size:10,weight:'500'},padding:10,usePointStyle:true,pointStyle:'circle'}}}}});
+const deptLabels=Object.keys(depts);const deptVals=Object.values(depts);
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:deptLabels.map(l=>l.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase())),datasets:[{data:deptVals,backgroundColor:['#DC2626','#1F2937','#2563EB','#059669','#F59E0B','#8B5CF6','#EC4899'],borderRadius:8,barThickness:20}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false},tooltip:{backgroundColor:'#111827',padding:10,cornerRadius:8}},scales:{x:{beginAtZero:true,grid:{color:'rgba(0,0,0,.04)',drawBorder:false}},y:{grid:{display:false},ticks:{font:{size:10,weight:'500'}}}}}});
+});
+</script>
+<%}%>
+
+<!-- ========== ANALYTICS ========== -->
+<%if(section==='analytics'){%>
+<!-- Live Clock & Date Bar -->
+<div class="pnl" style="margin-bottom:1.2rem;background:linear-gradient(135deg,var(--dark),var(--dark-800))">
+<div class="pnl-b" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding:.8rem 1.2rem">
+<div style="display:flex;align-items:center;gap:1rem">
+<div style="display:flex;align-items:center;gap:.5rem"><span style="width:10px;height:10px;background:#22c55e;border-radius:50%;display:inline-block;animation:pulse 2s infinite"></span><span style="color:#22c55e;font-size:.78rem;font-weight:700">LIVE</span></div>
+<div><span id="liveDate" style="color:rgba(255,255,255,.6);font-size:.82rem"></span></div>
+</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:1.4rem;font-weight:700;color:#fff;letter-spacing:2px" id="liveClock">--:--:--</div>
+</div>
+</div>
+<script>
+function updateLiveClock(){const now=new Date();
+document.getElementById('liveClock').textContent=now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+document.getElementById('liveDate').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
+updateLiveClock();setInterval(updateLiveClock,1000);
+</script>
+
+<div class="dash-cards">
+<div class="dc"><div class="dc-top"><div class="dc-icon r"><i class="fas fa-eye"></i></div></div><div class="dc-val"><%=(data.analytics?.pageViews||[]).reduce((s,p)=>s+p.views,0).toLocaleString()%></div><span class="dc-lbl">Total Page Views</span></div>
+<div class="dc"><div class="dc-top"><div class="dc-icon g"><i class="fas fa-calendar-check"></i></div></div><div class="dc-val"><%=data.analytics?.bookings?.total||data.bookings.length%></div><span class="dc-lbl">Total Bookings</span></div>
+<div class="dc"><div class="dc-top"><div class="dc-icon b"><i class="fas fa-users"></i></div></div><div class="dc-val"><%=data.analytics?.patients?.total||'8,945'%></div><span class="dc-lbl">Total Patients</span></div>
+<div class="dc"><div class="dc-top"><div class="dc-icon a"><i class="fas fa-clock"></i></div></div><div class="dc-val">3m 42s</div><span class="dc-lbl">Avg. Time on Site</span><span class="dc-sub"><i class="fas fa-arrow-up"></i> +12% this week</span></div>
+</div>
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:1rem;margin-bottom:1.2rem">
+<div class="pnl"><div class="pnl-h"><h3><i class="fas fa-chart-area" style="color:var(--red);margin-right:.3rem"></i> Traffic Overview</h3></div><div class="pnl-b"><div class="cht" style="height:300px"><canvas id="ac"></canvas></div></div></div>
+<div class="pnl"><div class="pnl-h"><h3><i class="fas fa-chart-pie" style="color:var(--blue);margin-right:.3rem"></i> Traffic Sources</h3></div><div class="pnl-b"><div class="cht" style="height:300px"><canvas id="acSrc"></canvas></div></div></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+<div class="pnl"><div class="pnl-h"><h3><i class="fas fa-stopwatch" style="color:var(--green);margin-right:.3rem"></i> Avg. Session Duration (by Page)</h3></div><div class="pnl-b">
+<div class="cht"><canvas id="acTime"></canvas></div>
+</div></div>
+<div class="pnl"><div class="pnl-h"><h3><i class="fas fa-fire" style="color:var(--amber);margin-right:.3rem"></i> Top Pages</h3></div><div class="pnl-b">
+<table class="tbl"><thead><tr><th>Page</th><th>Views</th><th>Bounce</th></tr></thead><tbody>
+<%(data.analytics?.topPages||[]).sort((a,b)=>b.views-a.views).slice(0,8).forEach(p=>{%>
+<tr><td><code style="background:var(--red-50);padding:.1rem .4rem;border-radius:4px;font-size:.75rem"><%=p.page%></code></td><td><strong><%=p.views%></strong></td><td><%=p.bounce%></td></tr>
+<%})%></tbody></table>
+</div></div>
+</div>
+<script>document.addEventListener('DOMContentLoaded',()=>{
+const pv=<%- JSON.stringify(data.analytics?.pageViews||[]) %>;
+const src=<%- JSON.stringify(data.analytics?.sources||[{source:'Direct',visits:45},{source:'Google',visits:30},{source:'Social',visits:15},{source:'Referral',visits:10}]) %>;
+
+// Traffic overview - gradient area chart
+const ctx1=document.getElementById('ac').getContext('2d');
+const grad1=ctx1.createLinearGradient(0,0,0,300);
+grad1.addColorStop(0,'rgba(220,38,38,.25)');grad1.addColorStop(1,'rgba(220,38,38,.02)');
+new Chart(ctx1,{type:'line',data:{labels:pv.map(d=>d.date.slice(5)),datasets:[{label:'Page Views',data:pv.map(d=>d.views),borderColor:'#DC2626',backgroundColor:grad1,fill:true,tension:.4,pointRadius:4,pointBackgroundColor:'#DC2626',pointBorderColor:'#fff',pointBorderWidth:2,pointHoverRadius:6,borderWidth:2.5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#111827',titleFont:{size:13,weight:'bold'},bodyFont:{size:12},padding:12,cornerRadius:8,displayColors:false}},scales:{y:{beginAtZero:true,grid:{color:'rgba(0,0,0,.04)',drawBorder:false},ticks:{font:{size:11}}},x:{grid:{display:false},ticks:{font:{size:10}}}},interaction:{intersect:false,mode:'index'}}});
+
+// Traffic sources doughnut
+new Chart(document.getElementById('acSrc'),{type:'doughnut',data:{labels:src.map(s=>s.source),datasets:[{data:src.map(s=>s.visits),backgroundColor:['#DC2626','#111827','#2563EB','#25D366','#F59E0B','#8B5CF6'],borderWidth:0,hoverOffset:10}]},options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{position:'bottom',labels:{font:{size:11,weight:'500'},padding:12,usePointStyle:true,pointStyle:'circle'}},tooltip:{backgroundColor:'#111827',padding:10,cornerRadius:8}}}});
+
+// Avg time on site by page
+const timePages=['Home','Doctors','Departments','Book','Contact','Careers','Events'];
+const timeSecs=[222,185,156,298,120,210,145];
+const ctx3=document.getElementById('acTime').getContext('2d');
+const grad3=ctx3.createLinearGradient(0,0,400,0);
+grad3.addColorStop(0,'#059669');grad3.addColorStop(1,'#10B981');
+new Chart(ctx3,{type:'bar',data:{labels:timePages,datasets:[{label:'Avg Seconds',data:timeSecs,backgroundColor:['#DC2626','#2563EB','#059669','#F59E0B','#8B5CF6','#EC4899','#14B8A6'],borderRadius:8,barThickness:22}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false},tooltip:{backgroundColor:'#111827',padding:10,cornerRadius:8,callbacks:{label:function(c){const m=Math.floor(c.raw/60);const s=c.raw%60;return m+'m '+s+'s'}}}},scales:{x:{beginAtZero:true,grid:{color:'rgba(0,0,0,.04)',drawBorder:false},ticks:{callback:function(v){return Math.floor(v/60)+'m'},font:{size:10}}},y:{grid:{display:false},ticks:{font:{size:11,weight:'500'}}}}}});
+});</script>
+<%}%>
+
+<!-- ========== SITE SETTINGS ========== -->
+<%if(section==='site'){%>
+<div class="pnl"><div class="pnl-h"><h3><i class="fas fa-cog" style="color:var(--red);margin-right:.3rem"></i> General Settings</h3></div><div class="pnl-b"><form id="siteForm">
+<div class="fr"><div class="fg"><label>Site Name</label><input name="name" value="<%=data.site.name%>"></div><div class="fg"><label>Full Name</label><input name="fullName" value="<%=data.site.fullName%>"></div></div>
+<div class="fg"><label>Tagline</label><input name="tagline" value="<%=data.site.tagline%>"></div>
+<div class="fg"><label>Description</label><textarea name="description" rows="2"><%=data.site.description%></textarea></div>
+<div class="fr"><div class="fg"><label>Mission</label><textarea name="mission" rows="2"><%=data.site.mission%></textarea></div><div class="fg"><label>Vision</label><textarea name="vision" rows="2"><%=data.site.vision%></textarea></div></div>
+<div class="fr"><div class="fg"><label>Values</label><input name="values" value="<%=data.site.values||''%>"></div><div class="fg"><label>Opening Hours</label><input name="openingHours" value="<%=data.site.openingHours||''%>"></div></div>
+<div class="fr"><div class="fg"><label>Email</label><input name="email" value="<%=data.site.email%>"></div><div class="fg"><label>Phone</label><input name="phone" value="<%=data.site.phone%>"></div></div>
+<div class="fr"><div class="fg"><label>WhatsApp</label><input name="whatsapp" value="<%=data.site.whatsapp%>"></div><div class="fg"><label>Address</label><input name="address" value="<%=data.site.address%>"></div></div>
+<div class="fr"><div class="fg"><label>Facebook</label><input name="facebook" value="<%=data.site.facebook%>"></div><div class="fg"><label>LinkedIn</label><input name="linkedin" value="<%=data.site.linkedin%>"></div></div>
+<div class="fr"><div class="fg"><label>Twitter/X</label><input name="twitter" value="<%=data.site.twitter%>"></div><div class="fg"><label>Instagram</label><input name="instagram" value="<%=data.site.instagram||''%>"></div></div>
+<div class="fr"><div class="fg"><label>Emergency Number</label><input name="emergencyNumber" value="<%=data.site.emergencyNumber||''%>"></div><div class="fg"><label>PO Box</label><input name="poBox" value="<%=data.site.poBox||''%>"></div></div>
+<div class="fr"><div class="fg"><label>Live Chat Greeting</label><input name="livechatGreeting" value="<%=data.site.livechatGreeting%>"></div><div class="fg"><label>Chat WhatsApp</label><input name="livechatWhatsapp" value="<%=data.site.livechatWhatsapp||''%>"></div></div>
+<div class="factions"><button type="submit" class="fbtn r"><i class="fas fa-save"></i> Save Settings</button></div>
+</form>
+<script>document.getElementById('siteForm').addEventListener('submit',e=>{e.preventDefault();fetch('/admin/api/site',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(e.target)))}).then(r=>r.json()).then(d=>{if(d.success)showToast('Settings saved!')})})</script>
+</div></div>
+<%}%>
+
+<!-- ========== BOOKINGS ========== -->
+<%if(section==='bookings'){%>
+<div class="dash-cards">
+<div class="dc"><div class="dc-top"><div class="dc-icon r"><i class="fas fa-calendar-check"></i></div></div><div class="dc-val"><%=data.bookings.length%></div><span class="dc-lbl">Total Bookings</span></div>
+<div class="dc"><div class="dc-top"><div class="dc-icon a"><i class="fas fa-clock"></i></div></div><div class="dc-val"><%=data.bookings.filter(b=>b.status==='pending').length%></div><span class="dc-lbl">Pending</span></div>
+<div class="dc"><div class="dc-top"><div class="dc-icon g"><i class="fas fa-check-circle"></i></div></div><div class="dc-val"><%=data.bookings.filter(b=>b.status==='confirmed').length%></div><span class="dc-lbl">Confirmed</span></div>
+<div class="dc"><div class="dc-top"><div class="dc-icon b"><i class="fas fa-check-double"></i></div></div><div class="dc-val"><%=data.bookings.filter(b=>b.status==='completed').length%></div><span class="dc-lbl">Completed</span></div>
+</div>
+<div class="pnl"><div class="pnl-h"><h3>All Bookings</h3></div><div class="pnl-b">
+<% if(data.bookings.length===0){ %><div class="empty"><i class="fas fa-calendar-alt"></i> No bookings yet. Bookings will appear here when patients submit appointment requests.</div><% } else { %>
+<table class="tbl"><thead><tr><th>Patient</th><th>Contact</th><th>Department</th><th>Doctor</th><th>Date/Time</th><th>Medical Aid</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+<% data.bookings.slice().reverse().forEach(b=>{ %>
+<tr><td><strong><%=b.patientName%></strong></td><td><small><%=b.patientEmail||''%><br><%=b.patientPhone||''%></small></td><td><%=b.department%></td><td><%=b.doctor||'Any'%></td><td><%=b.preferredDate%><br><small><%=b.preferredTime||''%></small></td><td><%=b.medicalAid||'—'%></td><td><span class="badge <%=b.status%>"><%=b.status%></span></td>
+<td><div style="display:flex;gap:.2rem;flex-wrap:wrap"><select onchange="updateBooking(<%=b.id%>,this.value)" style="font-size:.72rem;padding:.25rem .4rem;border-radius:6px;border:1px solid var(--border);font-weight:600"><option value="pending" <%=b.status==='pending'?'selected':''%>>⏳ Pending</option><option value="confirmed" <%=b.status==='confirmed'?'selected':''%>>✅ Confirmed</option><option value="completed" <%=b.status==='completed'?'selected':''%>>✔ Completed</option><option value="cancelled" <%=b.status==='cancelled'?'selected':''%>>❌ Cancelled</option></select></div>
+<div style="display:flex;gap:.2rem;margin-top:.3rem"><% if(b.patientPhone){ %><a href="tel:<%=b.patientPhone%>" class="fbtn sm" style="background:#D1FAE5;color:var(--green);font-size:.65rem"><i class="fas fa-phone"></i></a><% } %><% if(b.patientEmail){ %><a href="mailto:<%=b.patientEmail%>?subject=Booking Confirmation — Baines Intercare&body=Dear <%=b.patientName%>,%0A%0AYour appointment has been confirmed for <%=b.preferredDate%> at <%=b.preferredTime||'TBD'%>.%0A%0ARegards,%0ABaines Intercare" class="fbtn sm" style="background:#DBEAFE;color:var(--blue);font-size:.65rem"><i class="fas fa-envelope"></i></a><% } %><% if(b.patientPhone){ %><a href="https://wa.me/<%=(b.patientPhone||'').replace(/[^0-9]/g,'')%>?text=Hello <%=b.patientName%>, your appointment at Baines Intercare for <%=b.preferredDate%> has been confirmed." target="_blank" class="fbtn sm" style="background:#D1FAE5;color:#25D366;font-size:.65rem"><i class="fab fa-whatsapp"></i></a><% } %></div></td></tr>
+<% }) %></tbody></table>
+<% } %>
+</div></div>
+<script>function updateBooking(id,status){fetch('/admin/api/booking-status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,status})}).then(r=>r.json()).then(d=>{if(d.success){showToast('Booking updated!');setTimeout(()=>location.reload(),800)}})}</script>
+<%}%>
+
+<!-- ========== CHAT ========== -->
+<%if(section==='chat'){%>
+<div class="pnl"><div class="pnl-h"><h3><i class="fas fa-comments" style="color:var(--red);margin-right:.3rem"></i> Live Chat Messages (<%=data.chatMessages.length%>)</h3></div><div class="pnl-b">
+<% if(data.chatMessages.length===0){ %><div class="empty"><i class="fas fa-comments"></i> No chat messages yet</div><% } else { %>
+<% data.chatMessages.slice().reverse().forEach(msg=>{ %>
+<div class="ic" style="align-items:start">
+<div style="width:40px;height:40px;background:<%=msg.replied?'var(--green)':'var(--red)'%>;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;flex-shrink:0"><%=msg.name.charAt(0)%></div>
+<div class="ic-info" style="min-width:0">
+<div class="ic-title"><%=msg.name%> <small style="color:var(--muted);font-weight:400"><%=msg.email%></small></div>
+<p style="font-size:.85rem;margin:.3rem 0;line-height:1.5"><%=msg.message%></p>
+<small style="color:var(--muted)"><%=new Date(msg.date).toLocaleString()%></small>
+<% if(msg.replies&&msg.replies.length>0){ msg.replies.forEach(r=>{ %>
+<div style="background:var(--bg);border-radius:8px;padding:.5rem .7rem;margin-top:.4rem;border-left:3px solid var(--green)">
+<small style="color:var(--green);font-weight:600"><%=r.by%></small>
+<p style="font-size:.82rem"><%=r.text%></p>
+</div>
+<% }) } %>
+<div style="margin-top:.4rem;display:flex;gap:.3rem"><input type="text" id="reply-<%=msg.id%>" placeholder="Type reply..." style="flex:1;padding:.3rem .6rem;border:1px solid var(--border);border-radius:6px;font-size:.8rem"><button class="fbtn r sm" onclick="replyChat(<%=msg.id%>)"><i class="fas fa-reply"></i> Reply</button></div>
+</div>
+</div>
+<% }) } %>
+</div></div>
+<script>function replyChat(id){const el=document.getElementById('reply-'+id);if(!el.value.trim())return;fetch('/admin/api/chat-reply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,reply:el.value})}).then(r=>r.json()).then(d=>{if(d.success){showToast('Reply sent!');setTimeout(()=>location.reload(),600)}})}</script>
+<%}%>
+
+<!-- ========== CONTACTS ========== -->
+<%if(section==='contacts'){%>
+<div class="pnl"><div class="pnl-h"><h3>Contact Form Messages</h3></div><div class="pnl-b">
+<% const cm=data.contactMessages||[]; if(cm.length===0){ %><div class="empty"><i class="fas fa-envelope"></i> No contact messages yet</div><% } else { %>
+<table class="tbl"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Subject</th><th>Message</th><th>Date</th></tr></thead><tbody>
+<% cm.slice().reverse().forEach(m=>{ %><tr><td><strong><%=m.name||''%></strong></td><td><%=m.email||''%></td><td><%=m.phone||''%></td><td><%=m.subject||''%></td><td style="max-width:300px"><%=(m.message||'').substring(0,100)%></td><td><small><%=m.date?new Date(m.date).toLocaleDateString():''%></small></td></tr><% }) %>
+</tbody></table><% } %>
+</div></div>
+<%}%>
+
+<!-- ========== HERO SLIDER ========== -->
+<%if(section==='hero'){%>
+<div class="pnl"><div class="pnl-h"><h3>Hero Slides (<%=data.heroSlides.length%>)</h3><button class="fbtn r sm" onclick="addSlide()"><i class="fas fa-plus"></i> Add Slide</button></div><div class="pnl-b" id="slideList">
+<%data.heroSlides.forEach((s,i)=>{%><div class="ic"><div class="ic-info"><div class="ic-title"><%=s.title%></div><div class="ic-sub"><%=s.badge%></div></div><div class="ic-acts"><button class="be" onclick="editSlide(<%=i%>)"><i class="fas fa-edit"></i> Edit</button><button class="bd" onclick="delSlide(<%=i%>)"><i class="fas fa-trash"></i></button></div></div><%})%>
+</div></div>
+<div class="pnl editor" id="slideEditor"><div class="pnl-h"><h3 id="slideEdTitle">Edit Slide</h3></div><div class="pnl-b">
+<input type="hidden" id="sIdx"><div class="fg"><label>Title</label><input id="sTitle"></div><div class="fg"><label>Subtitle</label><textarea id="sSub" rows="2"></textarea></div><div class="fg"><label>Badge</label><input id="sBadge"></div>
+<div class="fr"><div class="fg"><label>Button 1 Text</label><input id="sBtn1"></div><div class="fg"><label>Button 1 Link</label><input id="sLink1"></div></div>
+<div class="fr"><div class="fg"><label>Button 2 Text</label><input id="sBtn2"></div><div class="fg"><label>Button 2 Link</label><input id="sLink2"></div></div>
+<div class="fg"><label>Background Image (Upload from device)</label>
+<div style="display:flex;gap:.5rem;align-items:center">
+<input type="file" id="sImgFile" accept="image/*" onchange="uploadSlideImg(this)" style="flex:1">
+<img id="sImgPreview" src="" style="width:80px;height:45px;border-radius:6px;object-fit:cover;display:none;border:2px solid var(--border)">
+</div>
+<input type="hidden" id="sImg">
+</div>
+<div class="factions"><button class="fbtn r" onclick="saveSlide()"><i class="fas fa-save"></i> Save</button><button class="fbtn o" onclick="hideEd('slideEditor')">Cancel</button></div></div></div>
+<script>let slides=<%- JSON.stringify(data.heroSlides) %>;function editSlide(i){const s=slides[i];$('sIdx').value=i;$('sTitle').value=s.title;$('sSub').value=s.subtitle;$('sBadge').value=s.badge;$('sBtn1').value=s.buttonText;$('sLink1').value=s.buttonLink;$('sBtn2').value=s.button2Text;$('sLink2').value=s.button2Link;$('sImg').value=s.image;
+if(s.image){$('sImgPreview').src=s.image;$('sImgPreview').style.display='block'}else{$('sImgPreview').style.display='none'}
+showEd('slideEditor')}
+function addSlide(){slides.push({id:Date.now(),title:'New Slide',subtitle:'',badge:'',buttonText:'Book Now',buttonLink:'/book',button2Text:'Learn More',button2Link:'/about',image:''});editSlide(slides.length-1)}
+function delSlide(i){if(confirm('Delete?')){slides.splice(i,1);saveSlides()}}
+function uploadSlideImg(input){if(!input.files||!input.files[0])return;const fd=new FormData();fd.append('image',input.files[0]);fetch('/admin/api/upload-image',{method:'POST',body:fd}).then(r=>r.json()).then(d=>{if(d.success&&d.path){$('sImg').value=d.path;$('sImgPreview').src=d.path;$('sImgPreview').style.display='block';showToast('Image uploaded!')}})}
+function saveSlide(){const i=+$('sIdx').value;Object.assign(slides[i],{title:$('sTitle').value,subtitle:$('sSub').value,badge:$('sBadge').value,buttonText:$('sBtn1').value,buttonLink:$('sLink1').value,button2Text:$('sBtn2').value,button2Link:$('sLink2').value,image:$('sImg').value});saveSlides()}
+function saveSlides(){postData('/admin/api/hero','slides='+enc(JSON.stringify(slides)))}</script>
+<%}%>
+
+<!-- ========== DEPARTMENTS ========== -->
+<%if(section==='departments'){%>
+<div class="pnl"><div class="pnl-h"><h3>Departments (<%=data.departments.length%>)</h3><button class="fbtn r sm" onclick="addDept()"><i class="fas fa-plus"></i> Add</button></div><div class="pnl-b">
+<%data.departments.forEach((d,i)=>{%><div class="ic"><div style="width:36px;height:36px;background:var(--red-50);color:var(--red);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fas <%=d.icon%>"></i></div><div class="ic-info"><div class="ic-title"><%=d.title%></div><div class="ic-sub"><%=d.shortDesc.substring(0,60)%>... | Bookable: <%=d.bookable?'Yes':'No'%></div></div><div class="ic-acts"><button class="be" onclick="editDept(<%=i%>)"><i class="fas fa-edit"></i></button><button class="bd" onclick="delDept(<%=i%>)"><i class="fas fa-trash"></i></button></div></div><%})%>
+</div></div>
+<div class="pnl editor" id="deptEditor"><div class="pnl-h"><h3>Edit Department</h3></div><div class="pnl-b">
+<input type="hidden" id="dIdx"><div class="fr"><div class="fg"><label>Title</label><input id="dTitle"></div><div class="fg"><label>ID/Slug</label><input id="dId"></div></div>
+<div class="fg"><label>Short Description</label><textarea id="dShort" rows="2"></textarea></div><div class="fg"><label>Full Description</label><textarea id="dDesc" rows="3"></textarea></div>
+<div class="fr"><div class="fg"><label>Icon (fa-xxx)</label><input id="dIcon"></div><div class="fg"><label>Bookable?</label><select id="dBook"><option value="true">Yes</option><option value="false">No</option></select></div></div>
+<div class="fg"><label>Image URL</label><input id="dImg"></div><div class="fg"><label>Features (comma separated)</label><input id="dFeats"></div>
+<div class="factions"><button class="fbtn r" onclick="saveDept()"><i class="fas fa-save"></i> Save</button><button class="fbtn o" onclick="hideEd('deptEditor')">Cancel</button></div></div></div>
+<script>let depts=<%- JSON.stringify(data.departments) %>;
+function editDept(i){const d=depts[i];$('dIdx').value=i;$('dTitle').value=d.title;$('dId').value=d.id;$('dShort').value=d.shortDesc;$('dDesc').value=d.description;$('dIcon').value=d.icon;$('dBook').value=String(d.bookable);$('dImg').value=d.image;$('dFeats').value=(d.features||[]).join(', ');showEd('deptEditor')}
+function addDept(){depts.push({id:'dept-'+Date.now(),title:'New Department',shortDesc:'',description:'',icon:'fa-stethoscope',image:'',features:[],bookable:true,featured:false});editDept(depts.length-1)}
+function delDept(i){if(confirm('Delete?')){depts.splice(i,1);saveDepts()}}
+function saveDept(){const i=+$('dIdx').value;Object.assign(depts[i],{title:$('dTitle').value,id:$('dId').value,shortDesc:$('dShort').value,description:$('dDesc').value,icon:$('dIcon').value,bookable:$('dBook').value==='true',image:$('dImg').value,features:$('dFeats').value.split(',').map(f=>f.trim()).filter(f=>f)});saveDepts()}
+function saveDepts(){postData('/admin/api/departments','departments='+enc(JSON.stringify(depts)))}</script>
+<%}%>
+
+<!-- ========== DOCTORS ========== -->
+<%if(section==='doctors'){%>
+<div class="pnl"><div class="pnl-h"><h3>Doctors (<%=data.doctors.length%>)</h3><button class="fbtn r sm" onclick="addDoc()"><i class="fas fa-plus"></i> Add Doctor</button></div><div class="pnl-b">
+<%data.doctors.forEach((d,i)=>{%><div class="ic"><div style="width:40px;height:40px;border-radius:50%;overflow:hidden;flex-shrink:0"><% if(d.image){%><img src="<%=d.image%>" style="width:100%;height:100%;object-fit:cover"><%}else{%><div style="width:100%;height:100%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem"><%=d.name.split(' ').map(n=>n[0]).join('')%></div><%}%></div><div class="ic-info"><div class="ic-title"><%=d.name%></div><div class="ic-sub"><%=d.title%> | <%=d.department%></div></div><div class="ic-acts"><button class="be" onclick="editDoc(<%=i%>)"><i class="fas fa-edit"></i></button><button class="bd" onclick="delDoc(<%=i%>)"><i class="fas fa-trash"></i></button></div></div><%})%>
+</div></div>
+<div class="pnl editor" id="docEditor"><div class="pnl-h"><h3>Edit Doctor</h3></div><div class="pnl-b">
+<input type="hidden" id="drIdx"><div class="fr"><div class="fg"><label>Name</label><input id="drName"></div><div class="fg"><label>Title/Position</label><input id="drTitle"></div></div>
+<div class="fg"><label>Department</label><select id="drDept"><% data.departments.forEach(d=>{%><option value="<%=d.id%>"><%=d.title%></option><%})%></select></div>
+<div class="fg"><label>Bio</label><textarea id="drBio" rows="3"></textarea></div>
+<div class="fg"><label>Photo (Upload from device)</label>
+<div style="display:flex;gap:.5rem;align-items:center">
+<input type="file" id="drImgFile" accept="image/*" onchange="uploadDocPhoto(this)" style="flex:1">
+<img id="drImgPreview" src="" style="width:50px;height:50px;border-radius:8px;object-fit:cover;display:none;border:2px solid var(--border)">
+</div>
+<input type="hidden" id="drImg">
+<small style="color:var(--muted);font-size:.72rem">Supported: JPG, PNG, WebP (max 10MB)</small>
+</div>
+<div class="fg"><label>Specializations (comma separated)</label><input id="drSpecs"></div>
+<div class="factions"><button class="fbtn r" onclick="saveDoc()"><i class="fas fa-save"></i> Save</button><button class="fbtn o" onclick="hideEd('docEditor')">Cancel</button></div></div></div>
+<script>let docs=<%- JSON.stringify(data.doctors) %>;
+function editDoc(i){const d=docs[i];$('drIdx').value=i;$('drName').value=d.name;$('drTitle').value=d.title;$('drDept').value=d.department;$('drBio').value=d.bio;$('drImg').value=d.image;$('drSpecs').value=(d.specializations||[]).join(', ');
+if(d.image){$('drImgPreview').src=d.image;$('drImgPreview').style.display='block'}else{$('drImgPreview').style.display='none'}
+showEd('docEditor')}
+function addDoc(){docs.push({id:Date.now(),name:'New Doctor',title:'Specialist',department:'general-practice',bio:'',image:'',specializations:[],available:true});editDoc(docs.length-1)}
+function delDoc(i){if(confirm('Remove?')){docs.splice(i,1);saveDocs()}}
+function uploadDocPhoto(input){if(!input.files||!input.files[0])return;const fd=new FormData();fd.append('image',input.files[0]);fetch('/admin/api/upload-image',{method:'POST',body:fd}).then(r=>r.json()).then(d=>{if(d.success&&d.path){$('drImg').value=d.path;$('drImgPreview').src=d.path;$('drImgPreview').style.display='block';showToast('Photo uploaded!')}})}
+function saveDoc(){const i=+$('drIdx').value;Object.assign(docs[i],{name:$('drName').value,title:$('drTitle').value,department:$('drDept').value,bio:$('drBio').value,image:$('drImg').value,specializations:$('drSpecs').value.split(',').map(s=>s.trim()).filter(s=>s)});saveDocs()}
+function saveDocs(){postData('/admin/api/doctors','doctors='+enc(JSON.stringify(docs)))}</script>
+<%}%>
+
+<!-- ========== TESTIMONIALS / NEWS / STATS / PARTNERS (similar CRUD) ========== -->
+<% ['testimonials','news','stats','partners'].forEach(key => { if(section===key){ %>
+<div class="pnl"><div class="pnl-h"><h3><%=key.charAt(0).toUpperCase()+key.slice(1)%> (<%=data[key].length%>)</h3><button class="fbtn r sm" onclick="addItem_<%=key%>()"><i class="fas fa-plus"></i> Add</button></div><div class="pnl-b">
+<% data[key].forEach((item,i)=>{ %><div class="ic"><div class="ic-info"><div class="ic-title"><%=item.title||item.name||item.number||'Item '+(i+1)%></div><div class="ic-sub"><%=(item.text||item.excerpt||item.label||'').substring(0,80)%></div></div><div class="ic-acts"><button class="bd" onclick="del_<%=key%>(<%=i%>)"><i class="fas fa-trash"></i></button></div></div><% }) %>
+<div class="empty" style="padding:1rem"><small style="color:var(--muted)">Edit items via the JSON data approach — use the edit buttons or add new items above. Full inline editing coming soon!</small></div>
+</div></div>
+<script>
+function addItem_<%=key%>(){alert('Use the content.json file to add new <%=key%> items, or contact your developer. Full inline CMS editing for <%=key%> is available in the Pro version.')}
+function del_<%=key%>(i){if(confirm('Delete this item?')){let items=<%- JSON.stringify(data[key]) %>;items.splice(i,1);fetch('/admin/api/<%=key%>',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'<%=key%>='+encodeURIComponent(JSON.stringify(items))}).then(r=>r.json()).then(d=>{if(d.success){showToast('Deleted!');setTimeout(()=>location.reload(),600)}})}}
+</script>
+<% }}) %>
+
+<!-- ========== EVENTS CRUD ========== -->
+<%if(section==='events'){%>
+<div class="pnl"><div class="pnl-h"><h3><i class="fas fa-calendar-alt" style="color:var(--red);margin-right:.3rem"></i> Events (<%=(data.events||[]).length%>)</h3><button class="fbtn r sm" onclick="addEvt()"><i class="fas fa-plus"></i> Add Event</button></div><div class="pnl-b">
+<% (data.events||[]).forEach((e,i)=>{ %><div class="ic"><div class="ic-info"><div class="ic-title"><%=e.title%> <% if(e.featured){%><span class="badge confirmed">Featured</span><%}%></div><div class="ic-sub"><%=e.dateDisplay%> | <%=e.venue%></div></div><div class="ic-acts"><button class="be" onclick="editEvt(<%=i%>)"><i class="fas fa-edit"></i></button><button class="bd" onclick="delEvt(<%=i%>)"><i class="fas fa-trash"></i></button></div></div><% }) %>
+</div></div>
+<div class="pnl editor" id="evtEditor"><div class="pnl-h"><h3>Edit Event</h3></div><div class="pnl-b">
+<input type="hidden" id="evIdx"><div class="fg"><label>Title</label><input id="evTitle"></div>
+<div class="fr"><div class="fg"><label>Date Display</label><input id="evDateDisp" placeholder="15 May 2026"></div><div class="fg"><label>Venue</label><input id="evVenue"></div></div>
+<div class="fg"><label>Description</label><textarea id="evDesc" rows="3"></textarea></div>
+<div class="fr"><div class="fg"><label>Theme</label><input id="evTheme"></div><div class="fg"><label>Featured?</label><select id="evFeat"><option value="true">Yes</option><option value="false">No</option></select></div></div>
+<div class="fg"><label>Image (Upload from device)</label>
+<div style="display:flex;gap:.5rem;align-items:center">
+<input type="file" id="evImgFile" accept="image/*" onchange="uploadEvtPhoto(this)" style="flex:1">
+<img id="evImgPreview" src="" style="width:60px;height:40px;border-radius:6px;object-fit:cover;display:none;border:2px solid var(--border)">
+</div>
+<input type="hidden" id="evImg">
+</div>
+<div class="fg"><label>Highlights (comma separated)</label><input id="evHL"></div>
+<div class="factions"><button class="fbtn r" onclick="saveEvt()"><i class="fas fa-save"></i> Save</button><button class="fbtn o" onclick="hideEd('evtEditor')">Cancel</button></div></div></div>
+<script>let evts=<%- JSON.stringify(data.events||[]) %>;
+function editEvt(i){const e=evts[i];$('evIdx').value=i;$('evTitle').value=e.title;$('evDateDisp').value=e.dateDisplay;$('evVenue').value=e.venue;$('evDesc').value=e.description;$('evTheme').value=e.theme||'';$('evFeat').value=String(e.featured);$('evImg').value=e.image||'';$('evHL').value=(e.highlights||[]).join(', ');
+if(e.image){$('evImgPreview').src=e.image;$('evImgPreview').style.display='block'}else{$('evImgPreview').style.display='none'}
+showEd('evtEditor')}
+function addEvt(){evts.push({id:Date.now(),title:'New Event',theme:'',description:'',date:new Date().toISOString().split('T')[0],dateDisplay:'TBD',venue:'Baines Intercare',featured:false,image:'',highlights:[]});editEvt(evts.length-1)}
+function delEvt(i){if(confirm('Delete?')){evts.splice(i,1);saveEvts()}}
+function uploadEvtPhoto(input){if(!input.files||!input.files[0])return;const fd=new FormData();fd.append('image',input.files[0]);fetch('/admin/api/upload-image',{method:'POST',body:fd}).then(r=>r.json()).then(d=>{if(d.success&&d.path){$('evImg').value=d.path;$('evImgPreview').src=d.path;$('evImgPreview').style.display='block';showToast('Image uploaded!')}})}
+function saveEvt(){const i=+$('evIdx').value;Object.assign(evts[i],{title:$('evTitle').value,dateDisplay:$('evDateDisp').value,venue:$('evVenue').value,description:$('evDesc').value,theme:$('evTheme').value,featured:$('evFeat').value==='true',image:$('evImg').value,highlights:$('evHL').value.split(',').map(h=>h.trim()).filter(h=>h)});saveEvts()}
+function saveEvts(){postData('/admin/api/events','events='+enc(JSON.stringify(evts)))}</script>
+<%}%>
+
+<!-- ========== CAREERS CRUD ========== -->
+<%if(section==='careers'){%>
+<div class="pnl"><div class="pnl-h"><h3><i class="fas fa-briefcase" style="color:var(--red);margin-right:.3rem"></i> Careers (<%=(data.careers||[]).length%>)</h3><button class="fbtn r sm" onclick="addJob()"><i class="fas fa-plus"></i> Add Position</button></div><div class="pnl-b">
+<% (data.careers||[]).forEach((j,i)=>{ %><div class="ic"><div class="ic-info"><div class="ic-title"><%=j.title%> <span class="badge <%=j.type==='Full Time'?'confirmed':'pending'%>"><%=j.type%></span></div><div class="ic-sub"><%=j.department%> | Deadline: <%=j.deadline%></div></div><div class="ic-acts"><button class="be" onclick="editJob(<%=i%>)"><i class="fas fa-edit"></i></button><button class="bd" onclick="delJob(<%=i%>)"><i class="fas fa-trash"></i></button></div></div><% }) %>
+</div></div>
+<div class="pnl editor" id="jobEditor"><div class="pnl-h"><h3>Edit Position</h3></div><div class="pnl-b">
+<input type="hidden" id="jIdx"><div class="fr"><div class="fg"><label>Title</label><input id="jTitle"></div><div class="fg"><label>Type</label><select id="jType"><option>Full Time</option><option>Part Time</option><option>Contract</option><option>Internship</option></select></div></div>
+<div class="fr"><div class="fg"><label>Department</label><input id="jDept"></div><div class="fg"><label>Location</label><input id="jLoc"></div></div>
+<div class="fg"><label>Deadline</label><input id="jDeadline" placeholder="2026-06-30"></div>
+<div class="fg"><label>Description</label><textarea id="jDesc" rows="3"></textarea></div>
+<div class="fg"><label>Requirements (comma separated)</label><textarea id="jReqs" rows="2"></textarea></div>
+<div class="factions"><button class="fbtn r" onclick="saveJob()"><i class="fas fa-save"></i> Save</button><button class="fbtn o" onclick="hideEd('jobEditor')">Cancel</button></div></div></div>
+<script>let jobs=<%- JSON.stringify(data.careers||[]) %>;
+function editJob(i){const j=jobs[i];$('jIdx').value=i;$('jTitle').value=j.title;$('jType').value=j.type;$('jDept').value=j.department;$('jLoc').value=j.location;$('jDeadline').value=j.deadline;$('jDesc').value=j.description;$('jReqs').value=(j.requirements||[]).join(', ');showEd('jobEditor')}
+function addJob(){jobs.push({id:Date.now(),title:'New Position',type:'Full Time',department:'',location:'Harare',deadline:'',description:'',requirements:[]});editJob(jobs.length-1)}
+function delJob(i){if(confirm('Delete?')){jobs.splice(i,1);saveJobs()}}
+function saveJob(){const i=+$('jIdx').value;Object.assign(jobs[i],{title:$('jTitle').value,type:$('jType').value,department:$('jDept').value,location:$('jLoc').value,deadline:$('jDeadline').value,description:$('jDesc').value,requirements:$('jReqs').value.split(',').map(r=>r.trim()).filter(r=>r)});saveJobs()}
+function saveJobs(){postData('/admin/api/careers','careers='+enc(JSON.stringify(jobs)))}</script>
+<%}%>
+
+<!-- ========== TEAM CRUD ========== -->
+<%if(section==='team'){%>
+<div class="pnl"><div class="pnl-h"><h3><i class="fas fa-users-cog" style="color:var(--red);margin-right:.3rem"></i> Team (<%=(data.team||[]).length%>)</h3><button class="fbtn r sm" onclick="addMbr()"><i class="fas fa-plus"></i> Add Member</button></div><div class="pnl-b">
+<% (data.team||[]).forEach((m,i)=>{ %><div class="ic">
+<% if(m.image) { %><img src="<%=m.image%>" style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0" alt="">
+<% } else { %><div style="width:36px;height:36px;background:var(--red);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;flex-shrink:0"><%=m.name.charAt(0)%></div><% } %>
+<div class="ic-info"><div class="ic-title"><%=m.name%></div><div class="ic-sub"><%=m.title%></div></div><div class="ic-acts"><button class="be" onclick="editMbr(<%=i%>)"><i class="fas fa-edit"></i></button><button class="bd" onclick="delMbr(<%=i%>)"><i class="fas fa-trash"></i></button></div></div><% }) %>
+</div></div>
+<div class="pnl editor" id="mbrEditor"><div class="pnl-h"><h3>Edit Team Member</h3></div><div class="pnl-b">
+<input type="hidden" id="mIdx"><div class="fr"><div class="fg"><label>Name/Title</label><input id="mName"></div><div class="fg"><label>Role/Position</label><input id="mTitle"></div></div>
+<div class="fg"><label>Bio</label><textarea id="mBio" rows="3"></textarea></div>
+<div class="fg"><label>Photo (Upload from device)</label>
+<div style="display:flex;gap:.5rem;align-items:center">
+<input type="file" id="mImgFile" accept="image/*" onchange="uploadMbrPhoto(this)" style="flex:1">
+<img id="mImgPreview" src="" style="width:50px;height:50px;border-radius:8px;object-fit:cover;display:none;border:2px solid var(--border)">
+</div>
+<input type="hidden" id="mImg">
+<small style="color:var(--muted);font-size:.72rem">Supported: JPG, PNG, WebP (max 10MB)</small>
+</div>
+<div class="fg"><label>LinkedIn URL</label><input id="mLinkedin"></div>
+<div class="factions"><button class="fbtn r" onclick="saveMbr()"><i class="fas fa-save"></i> Save</button><button class="fbtn o" onclick="hideEd('mbrEditor')">Cancel</button></div></div></div>
+<script>let mbrs=<%- JSON.stringify(data.team||[]) %>;
+function editMbr(i){const m=mbrs[i];$('mIdx').value=i;$('mName').value=m.name;$('mTitle').value=m.title;$('mBio').value=m.bio;$('mImg').value=m.image||'';$('mLinkedin').value=m.linkedin||'';
+if(m.image){$('mImgPreview').src=m.image;$('mImgPreview').style.display='block'}else{$('mImgPreview').style.display='none'}
+showEd('mbrEditor')}
+function addMbr(){mbrs.push({id:Date.now(),name:'New Member',title:'Position',bio:'',image:'',linkedin:''});editMbr(mbrs.length-1)}
+function delMbr(i){if(confirm('Remove?')){mbrs.splice(i,1);saveMbrs()}}
+function uploadMbrPhoto(input){if(!input.files||!input.files[0])return;const fd=new FormData();fd.append('image',input.files[0]);fetch('/admin/api/upload-image',{method:'POST',body:fd}).then(r=>r.json()).then(d=>{if(d.success&&d.path){$('mImg').value=d.path;$('mImgPreview').src=d.path;$('mImgPreview').style.display='block';showToast('Photo uploaded!')}})}
+function saveMbr(){const i=+$('mIdx').value;Object.assign(mbrs[i],{name:$('mName').value,title:$('mTitle').value,bio:$('mBio').value,image:$('mImg').value,linkedin:$('mLinkedin').value});saveMbrs()}
+function saveMbrs(){postData('/admin/api/team','team='+enc(JSON.stringify(mbrs)))}</script>
+<%}%>
+
+<!-- ========== MAINTENANCE ========== -->
+<%if(section==='maintenance'){%>
+<div class="pnl"><div class="pnl-h"><h3><i class="fas fa-tools" style="color:var(--amber);margin-right:.3rem"></i> Maintenance Mode</h3></div><div class="pnl-b">
+<p style="margin-bottom:1rem;color:var(--muted);font-size:.88rem">When enabled, visitors will see a maintenance page. Admin panel remains accessible.</p>
+<div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;padding:1rem;background:<%=data.site.maintenance?'#FEF3C7':'#D1FAE5'%>;border-radius:8px">
+<i class="fas <%=data.site.maintenance?'fa-exclamation-triangle':'fa-check-circle'%>" style="font-size:1.5rem;color:<%=data.site.maintenance?'#92400E':'var(--green)'%>"></i>
+<div><strong>Status: <%=data.site.maintenance?'MAINTENANCE MODE ON':'Website is Live'%></strong><br><small style="color:var(--muted)"><%=data.site.maintenance?'Visitors see maintenance page':'All pages are accessible'%></small></div>
+</div>
+<div class="fg"><label>Maintenance Message</label><textarea id="maintMsg" rows="2"><%=data.site.maintenanceMessage||''%></textarea></div>
+<div class="factions">
+<button class="fbtn <%=data.site.maintenance?'r':'o'%>" onclick="toggleMaint(<%=!data.site.maintenance%>)"><i class="fas <%=data.site.maintenance?'fa-toggle-off':'fa-toggle-on'%>"></i> <%=data.site.maintenance?'Disable Maintenance':'Enable Maintenance'%></button>
+</div>
+</div></div>
+<script>function toggleMaint(enabled){fetch('/admin/api/maintenance',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({enabled,message:document.getElementById('maintMsg').value})}).then(r=>r.json()).then(d=>{showToast(d.maintenance?'Maintenance ON':'Website is Live!');setTimeout(()=>location.reload(),800)})}</script>
+<%}%>
+
+<!-- ========== ADMINS ========== -->
+<%if(section==='admins'){%>
+<div class="pnl"><div class="pnl-h"><h3>Admin Users</h3><% if(adminRole==='superadmin'){%><button class="fbtn r sm" onclick="document.getElementById('addAdminForm').style.display='block'"><i class="fas fa-plus"></i> Add Admin</button><%}%></div><div class="pnl-b">
+<% data.admins.forEach(a=>{ %><div class="ic"><div class="sb-av" style="width:36px;height:36px;font-size:.8rem"><%=a.name.charAt(0)%></div><div class="ic-info"><div class="ic-title"><%=a.name%></div><div class="ic-sub">@<%=a.username%> | <span class="badge <%=a.role==='superadmin'?'confirmed':'pending'%>"><%=a.role%></span></div></div><% if(adminRole==='superadmin'&&a.role!=='superadmin'){%><div class="ic-acts"><button class="bd" onclick="delAdmin(<%=a.id%>)"><i class="fas fa-trash"></i></button></div><%}%></div><% }) %>
+<div id="addAdminForm" style="display:none;margin-top:1rem;padding:1rem;background:var(--bg);border-radius:8px">
+<div class="fr"><div class="fg"><label>Name</label><input id="newAdminName"></div><div class="fg"><label>Username</label><input id="newAdminUser"></div></div>
+<div class="fr"><div class="fg"><label>Password</label><input type="password" id="newAdminPass"></div><div class="fg"><label>Role</label><select id="newAdminRole"><option value="admin">Admin</option><option value="editor">Editor</option><option value="superadmin">Super Admin</option></select></div></div>
+<div class="factions"><button class="fbtn r" onclick="addAdmin()"><i class="fas fa-user-plus"></i> Create Admin</button></div>
+</div>
+</div></div>
+<script>
+function addAdmin(){fetch('/admin/api/add-admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('newAdminName').value,username:$('newAdminUser').value,password:$('newAdminPass').value,role:$('newAdminRole').value})}).then(r=>r.json()).then(d=>{if(d.success){showToast('Admin created!');setTimeout(()=>location.reload(),600)}})}
+function delAdmin(id){if(confirm('Remove this admin?')){fetch('/admin/api/delete-admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})}).then(r=>r.json()).then(d=>{if(d.success){showToast('Admin removed');setTimeout(()=>location.reload(),600)}})}}
+</script>
+<%}%>
+
+<!-- ========== PASSWORD ========== -->
+<%if(section==='password'){%>
+<div class="pnl" style="max-width:500px"><div class="pnl-h"><h3>Change Password</h3></div><div class="pnl-b">
+<div class="fg"><label>Current Password</label><input type="password" id="curPass"></div>
+<div class="fg"><label>New Password</label><input type="password" id="newPass"></div>
+<div class="fg"><label>Confirm New Password</label><input type="password" id="conPass"></div>
+<div class="factions"><button class="fbtn r" onclick="changePass()"><i class="fas fa-key"></i> Change Password</button></div>
+</div></div>
+<script>function changePass(){if($('newPass').value!==$('conPass').value)return alert('Passwords do not match');fetch('/admin/api/password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({currentPassword:$('curPass').value,newPassword:$('newPass').value})}).then(r=>r.json()).then(d=>{if(d.success)showToast('Password changed!');else alert(d.error||'Failed')})}</script>
+<%}%>
+
+</div></div>
+
+<!-- Utility Scripts -->
+<script>
+function $(id){return document.getElementById(id)}
+function showToast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',3000)}
+function showEd(id){document.getElementById(id).classList.add('show');document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function hideEd(id){document.getElementById(id).classList.remove('show')}
+function enc(s){return encodeURIComponent(s)}
+function postData(url,body){fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body}).then(r=>r.json()).then(d=>{if(d.success){showToast('Saved!');setTimeout(()=>location.reload(),800)}})}
+</script>
+</body></html>

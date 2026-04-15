@@ -1,0 +1,925 @@
+{
+  "site": {
+    "name": "Baines Intercare",
+    "fullName": "Baines Intercare Medical Centre",
+    "tagline": "Because we care",
+    "description": "A state-of-the-art, one-stop medical facility with innovative paper-light technology. Zimbabwe's flagship healthcare provider with a deliberate orientation towards lifestyle and wellness.",
+    "mission": "To develop and deliver next generation, consumer driven healthcare that transforms the patient experience in Zimbabwe and beyond.",
+    "vision": "To be the leading integrated healthcare provider in Sub-Saharan Africa, setting new standards in medical excellence, innovation, and patient-centered care.",
+    "values": "Excellence, Diversity, Compassion & Our Ability",
+    "history": "Baines Intercare Medical Centre is a state-of-the-art, one-stop medical facility with innovative paper-light technology. As the first and only member of the International Hospital Federation (IHF) in Zimbabwe, Baines Intercare Medical Centre can access a global network of healthcare professionals and shares best practices with other members.",
+    "email": "info@bainesintercare.co.zw",
+    "phone": "+263 242 796331",
+    "phone2": "+263 242 798361",
+    "whatsapp": "+263785831760",
+    "address": "15 Baines Avenue, Harare, Zimbabwe",
+    "poBox": "P.O. Box GT1299, Graniteside, Harare",
+    "facebook": "https://www.facebook.com/bainesintercare",
+    "twitter": "https://x.com/bainesintercare",
+    "linkedin": "https://www.linkedin.com/company/bainesintercare",
+    "instagram": "https://www.instagram.com/bainesintercare",
+    "youtube": "",
+    "livechatGreeting": "Welcome to Baines Intercare! How can we assist you today?",
+    "livechatEmail": "info@bainesintercare.co.zw",
+    "livechatWhatsapp": "+263785831760",
+    "developerCredit": "Code Labs Alliance",
+    "developerUrl": "https://www.codelabsalliance.com",
+    "maintenance": false,
+    "maintenanceMessage": "We are currently performing scheduled maintenance. We will be back online shortly. Thank you for your patience!",
+    "openingHours": "24/7 Emergency Services | Mon-Fri: 8am-5pm (Outpatient)",
+    "emergencyNumber": "+263 242 796331"
+  },
+  "heroSlides": [
+    {
+      "id": 1,
+      "title": "Zimbabwe's Flagship Healthcare Provider",
+      "subtitle": "A state-of-the-art, one-stop medical facility with innovative paper-light technology and a deliberate orientation towards lifestyle and wellness.",
+      "badge": "IHF Member — International Hospital Federation",
+      "buttonText": "Book Appointment",
+      "buttonLink": "/book",
+      "button2Text": "Our Services",
+      "button2Link": "/departments",
+      "image": "/images/1776242269622-235692.jpg"
+    },
+    {
+      "id": 2,
+      "title": "Excellence in Every Diagnosis",
+      "subtitle": "From diagnostics to treatment, our team of specialists is equipped to handle everything from general checkups to complex treatments.",
+      "badge": "Because We Care",
+      "buttonText": "Meet Our Doctors",
+      "buttonLink": "/doctors",
+      "button2Text": "Emergency Care",
+      "button2Link": "/departments/emergency",
+      "image": "/images/1776242012479-66181.jpg"
+    },
+    {
+      "id": 3,
+      "title": "World-Class Medical Imaging",
+      "subtitle": "Our radiology unit operating under the banner Medical Imaging Centre (MIC) delivers the highest quality of radiology services through advanced imaging technology.",
+      "badge": "CT Scan • MRI • Interventional Radiology",
+      "buttonText": "View Departments",
+      "buttonLink": "/departments",
+      "button2Text": "Contact Us",
+      "button2Link": "/contact",
+      "image": "/images/1776242104629-707447.jpg"
+    }
+  ],
+  "stats": [
+    {
+      "number": "24/7",
+      "label": "Emergency Services",
+      "icon": "fa-clock"
+    },
+    {
+      "number": "15+",
+      "label": "Specialist Departments",
+      "icon": "fa-hospital"
+    },
+    {
+      "number": "50+",
+      "label": "Medical Professionals",
+      "icon": "fa-user-md"
+    },
+    {
+      "number": "10K+",
+      "label": "Patients Served Annually",
+      "icon": "fa-heartbeat"
+    }
+  ],
+  "departments": [
+    {
+      "id": "emergency",
+      "title": "Accidents & Emergency",
+      "shortDesc": "24/7 emergency medical care with rapid response teams and fully equipped trauma facilities.",
+      "description": "Our Accidents and Emergency department operates around the clock, providing immediate medical attention for acute illnesses and injuries. Our team of emergency physicians and nurses are trained to handle everything from minor injuries to life-threatening conditions with speed and precision.",
+      "icon": "fa-ambulance",
+      "image": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&q=80",
+      "features": [
+        "24/7 Emergency Response",
+        "Trauma Care",
+        "Critical Care Unit",
+        "Ambulance Services",
+        "Triage System"
+      ],
+      "bookable": true,
+      "featured": true
+    },
+    {
+      "id": "radiology",
+      "title": "Medical Imaging Centre (MIC)",
+      "shortDesc": "Advanced diagnostic imaging including CT Scan, MRI, X-Ray, and interventional radiology.",
+      "description": "Our radiology unit operating under the banner Medical Imaging Centre (MIC) is committed to delivering the highest quality of radiology services through advanced imaging technology and state-of-the-art facilities. All radiology tests including CT Scan, MRI Scan and interventional radiology can be offered at the unit.",
+      "icon": "fa-x-ray",
+      "image": "https://images.unsplash.com/photo-1559757175-5700dde675bc?w=800&q=80",
+      "features": [
+        "CT Scan",
+        "MRI Scan",
+        "X-Ray",
+        "Ultrasound",
+        "Interventional Radiology",
+        "Mammography"
+      ],
+      "bookable": true,
+      "featured": true
+    },
+    {
+      "id": "pharmacy",
+      "title": "Medicine Shoppe Pharmacy",
+      "shortDesc": "Well-stocked retail pharmacy accepting medical aid and out-of-pocket prescriptions.",
+      "description": "Our retail pharmacy operating under the banner Medicine Shoppe strives to ensure that all our services meet the highest standards and regulations set by the industry. Our well stocked, spacious pharmacy accepts prescriptions from medical aid society card holders and those financing out of pocket.",
+      "icon": "fa-pills",
+      "image": "https://images.unsplash.com/photo-1576602976047-174e57a47881?w=800&q=80",
+      "features": [
+        "Prescription Filling",
+        "Medical Aid Accepted",
+        "Out-of-Pocket Welcome",
+        "Health Consultations",
+        "Medication Counseling"
+      ],
+      "bookable": false,
+      "featured": true
+    },
+    {
+      "id": "laboratory",
+      "title": "Pathology Laboratories (Pathlabs)",
+      "shortDesc": "Accredited medical laboratory delivering accurate, timely test results for clinical decisions.",
+      "description": "Our medical laboratory operating under the banner Pathology Laboratories (Pathlabs) is highly regulated and meets strict accreditation criteria. Pathlabs adheres to high standards of quality assurance and ensures accurate test results are provided in a timely manner to guide further clinical interventions.",
+      "icon": "fa-microscope",
+      "image": "https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&q=80",
+      "features": [
+        "Blood Tests",
+        "Urinalysis",
+        "Histopathology",
+        "Microbiology",
+        "Chemistry",
+        "Haematology"
+      ],
+      "bookable": true,
+      "featured": true
+    },
+    {
+      "id": "dental",
+      "title": "Dental Care",
+      "shortDesc": "Comprehensive dental services from routine checkups to specialized procedures.",
+      "description": "Our dental department provides comprehensive oral healthcare services delivered by experienced dental professionals. From preventive care and routine checkups to cosmetic and restorative dentistry, we ensure your dental health is in the best hands.",
+      "icon": "fa-tooth",
+      "image": "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=800&q=80",
+      "features": [
+        "General Dentistry",
+        "Cosmetic Dentistry",
+        "Oral Surgery",
+        "Orthodontics",
+        "Dental Implants",
+        "Root Canal Treatment"
+      ],
+      "bookable": true,
+      "featured": false
+    },
+    {
+      "id": "gynaecology",
+      "title": "Gynaecology & Obstetrics",
+      "shortDesc": "Expert women's health services including prenatal care, delivery, and reproductive health.",
+      "description": "Our Gynaecology and Obstetrics department provides comprehensive women's healthcare. Our specialists are highly qualified and experienced in managing all aspects of women's reproductive health, from prenatal care through delivery and postnatal support.",
+      "icon": "fa-baby",
+      "image": "https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=800&q=80",
+      "features": [
+        "Prenatal Care",
+        "Safe Delivery",
+        "Postnatal Care",
+        "Fertility Treatment",
+        "Gynaecological Surgery",
+        "Family Planning"
+      ],
+      "bookable": true,
+      "featured": false
+    },
+    {
+      "id": "general-practice",
+      "title": "General Practice",
+      "shortDesc": "Primary healthcare services for all ages with focus on preventive medicine and wellness.",
+      "description": "Our General Practice department is your first point of contact for healthcare needs. Our experienced general practitioners provide comprehensive primary care, health screenings, chronic disease management, and preventive health consultations.",
+      "icon": "fa-stethoscope",
+      "image": "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=800&q=80",
+      "features": [
+        "Health Screenings",
+        "Chronic Disease Management",
+        "Vaccinations",
+        "Wellness Checkups",
+        "Referral Services",
+        "Health Certificates"
+      ],
+      "bookable": true,
+      "featured": false
+    },
+    {
+      "id": "physiotherapy",
+      "title": "Physiotherapy & Rehabilitation",
+      "shortDesc": "Specialized physical therapy programs for injury recovery, pain management, and mobility.",
+      "description": "Our Physiotherapy department provides evidence-based rehabilitation services to help patients recover from injuries, surgeries, and chronic conditions. Our team uses the latest techniques and equipment to restore function and improve quality of life.",
+      "icon": "fa-walking",
+      "image": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80",
+      "features": [
+        "Post-Surgical Rehab",
+        "Sports Injuries",
+        "Pain Management",
+        "Mobility Training",
+        "Hydrotherapy",
+        "Ergonomic Assessments"
+      ],
+      "bookable": true,
+      "featured": false
+    },
+    {
+      "id": "optometry",
+      "title": "Eye Care & Optometry",
+      "shortDesc": "Complete eye care services including vision testing, corrective lenses, and eye disease screening.",
+      "description": "Our Eye Care department offers comprehensive ophthalmic services from routine eye examinations to the diagnosis and management of complex eye conditions. We combine clinical expertise with advanced diagnostic equipment.",
+      "icon": "fa-eye",
+      "image": "https://images.unsplash.com/photo-1551884170-09fb70a3a2ed?w=800&q=80",
+      "features": [
+        "Vision Testing",
+        "Glaucoma Screening",
+        "Cataract Assessment",
+        "Contact Lenses",
+        "Corrective Eyewear",
+        "Eye Disease Management"
+      ],
+      "bookable": true,
+      "featured": false
+    },
+    {
+      "id": "surgery",
+      "title": "General Surgery",
+      "shortDesc": "Minimally invasive and open surgical procedures performed by experienced surgeons.",
+      "description": "Our General Surgery department handles a wide range of surgical procedures from minor day-case operations to complex surgical interventions. Our surgeons are experienced in both minimally invasive and open surgical techniques.",
+      "icon": "fa-procedures",
+      "image": "https://images.unsplash.com/photo-1551190822-a9ce113ac100?w=800&q=80",
+      "features": [
+        "Day Surgery",
+        "Laparoscopic Surgery",
+        "Endoscopy",
+        "Hernia Repair",
+        "Appendectomy",
+        "Wound Care"
+      ],
+      "bookable": true,
+      "featured": false
+    },
+    {
+      "id": "ent",
+      "title": "ENT (Ear, Nose & Throat)",
+      "shortDesc": "Specialized treatment for conditions affecting the ear, nose, throat, head and neck.",
+      "description": "Our ENT department provides specialized care for conditions affecting the ear, nose, and throat. Our specialists diagnose and treat a wide range of conditions from hearing problems to sinus disorders and throat conditions.",
+      "icon": "fa-head-side-cough",
+      "image": "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&q=80",
+      "features": [
+        "Hearing Tests",
+        "Sinus Treatment",
+        "Tonsillectomy",
+        "Allergy Management",
+        "Voice Disorders",
+        "Sleep Apnea"
+      ],
+      "bookable": true,
+      "featured": false
+    },
+    {
+      "id": "cardiology",
+      "title": "Cardiology",
+      "shortDesc": "Heart health services including ECG, echocardiography, and cardiac risk assessments.",
+      "description": "Our Cardiology department provides comprehensive heart care services. From preventive cardiac screenings to the management of complex heart conditions, our cardiologists use state-of-the-art diagnostic tools to ensure optimal heart health.",
+      "icon": "fa-heartbeat",
+      "image": "https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=800&q=80",
+      "features": [
+        "ECG",
+        "Echocardiography",
+        "Cardiac Risk Assessment",
+        "Hypertension Management",
+        "Heart Failure Management",
+        "Preventive Cardiology"
+      ],
+      "bookable": true,
+      "featured": false
+    },
+    {
+      "id": "wellness",
+      "title": "Lifestyle & Wellness Centre",
+      "shortDesc": "Holistic health programs focused on nutrition, fitness, mental health, and preventive care.",
+      "description": "Our Lifestyle & Wellness Centre offers a comprehensive approach to health that goes beyond treating illness. We focus on nutrition counseling, fitness programs, stress management, and preventive health strategies to help you live your best life.",
+      "icon": "fa-spa",
+      "image": "https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=800&q=80",
+      "features": [
+        "Nutrition Counseling",
+        "Fitness Programs",
+        "Stress Management",
+        "Corporate Wellness",
+        "Health Coaching",
+        "Preventive Screenings"
+      ],
+      "bookable": true,
+      "featured": false
+    }
+  ],
+  "doctors": [
+    {
+      "id": 1,
+      "name": "Dr. T. Musoni",
+      "title": "Emergency Medicine Specialist",
+      "department": "emergency",
+      "bio": "Over seven years' experience in both public and private accident and emergency departments. Focused on initial resuscitation, stabilization, and treatment of acutely ill and injured patients. Currently studying towards an MBA with the University of Zimbabwe.",
+      "image": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80",
+      "specializations": [
+        "Emergency Medicine",
+        "Trauma Care",
+        "Critical Care"
+      ],
+      "available": true
+    },
+    {
+      "id": 2,
+      "name": "Dr. Fadzai Mushambi",
+      "title": "General Practitioner",
+      "department": "general-practice",
+      "bio": "Registered General Practitioner with the MDPCZ. Holds a Doctor in Medicine degree with the University of Algiers. Robust experience in Accidents and Emergencies. Fluent in English and French. Studying towards a Masters in International Public Health.",
+      "image": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&q=80",
+      "specializations": [
+        "General Medicine",
+        "Emergency Medicine",
+        "Public Health"
+      ],
+      "available": true
+    },
+    {
+      "id": 3,
+      "name": "Dr. S. Chidhakwa",
+      "title": "Dental Surgeon",
+      "department": "dental",
+      "bio": "Experienced dental surgeon specializing in general dentistry, oral surgery, and cosmetic dental procedures. Committed to providing pain-free, high-quality dental care.",
+      "image": "https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=400&q=80",
+      "specializations": [
+        "General Dentistry",
+        "Oral Surgery",
+        "Cosmetic Dentistry"
+      ],
+      "available": true
+    },
+    {
+      "id": 5,
+      "name": "Dr. R. Majangara",
+      "title": "Radiologist",
+      "department": "radiology",
+      "bio": "Experienced radiologist specializing in diagnostic and interventional radiology. Expert in CT, MRI interpretation and image-guided procedures.",
+      "image": "https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=400&q=80",
+      "specializations": [
+        "Diagnostic Radiology",
+        "CT Scan",
+        "MRI",
+        "Interventional Radiology"
+      ],
+      "available": true
+    },
+    {
+      "id": 6,
+      "name": "Dr. N. Manyere",
+      "title": "Cardiologist",
+      "department": "cardiology",
+      "bio": "Board-certified cardiologist with expertise in preventive cardiology, echocardiography, and management of heart conditions. Passionate about improving cardiovascular health outcomes.",
+      "image": "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&q=80",
+      "specializations": [
+        "Preventive Cardiology",
+        "Echocardiography",
+        "Heart Failure"
+      ],
+      "available": true
+    }
+  ],
+  "bookings": [
+    {
+      "id": 1776077588947,
+      "date": "2026-04-13T10:53:08.947Z",
+      "patientName": "Test Patient",
+      "patientEmail": "test@test.com",
+      "patientPhone": "+263 77 123 4567",
+      "department": "emergency",
+      "preferredDate": "2026-04-20",
+      "preferredTime": "09:00",
+      "reason": "Demo test",
+      "status": "confirmed"
+    },
+    {
+      "id": 1776077895669,
+      "date": "2026-04-13T10:58:15.669Z",
+      "patientName": "Test",
+      "status": "pending"
+    }
+  ],
+  "applications": [],
+  "chatMessages": [
+    {
+      "id": 1776077588964,
+      "date": "2026-04-13T10:53:08.964Z",
+      "name": "Demo User",
+      "email": "demo@test.com",
+      "message": "Hello, I need to book an appointment",
+      "replied": false,
+      "replies": []
+    },
+    {
+      "id": 1776077895751,
+      "date": "2026-04-13T10:58:15.751Z",
+      "name": "Test",
+      "email": "t@t.com",
+      "message": "Hi",
+      "replied": false,
+      "replies": []
+    }
+  ],
+  "contactMessages": [
+    {
+      "id": 1776077588982,
+      "date": "2026-04-13T10:53:08.982Z",
+      "name": "Contact Test",
+      "email": "contact@test.com",
+      "phone": "+263 77 000 0000",
+      "subject": "General Enquiry",
+      "message": "Testing contact form",
+      "read": false
+    }
+  ],
+  "testimonials": [
+    {
+      "id": 1,
+      "name": "Mrs. T. Moyo",
+      "text": "The level of care I received at Baines Intercare was exceptional. The staff were professional, kind, and attentive throughout my entire stay. I highly recommend this facility.",
+      "rating": 5,
+      "department": "General Practice"
+    },
+    {
+      "id": 2,
+      "name": "Mr. J. Mutasa",
+      "text": "I was impressed by the state-of-the-art facilities and the quick turnaround time for my MRI results. The radiology team is truly world-class and very professional.",
+      "rating": 5,
+      "department": "Radiology"
+    },
+    {
+      "id": 3,
+      "name": "Ms. C. Nyathi",
+      "text": "The emergency department saved my life. The doctors responded quickly and professionally. I am forever grateful for the compassionate care I received at Baines.",
+      "rating": 5,
+      "department": "Emergency"
+    },
+    {
+      "id": 4,
+      "name": "Mr. P. Chirume",
+      "text": "The dental care team made what could have been a stressful experience very comfortable. They explained every procedure clearly. Outstanding service!",
+      "rating": 5,
+      "department": "Dental Care"
+    },
+    {
+      "id": 5,
+      "name": "Mrs. S. Mhaka",
+      "text": "My prenatal care journey at Baines Intercare was wonderful. The gynaecology team provided personalized attention and made me feel safe throughout my pregnancy.",
+      "rating": 5,
+      "department": "Gynaecology"
+    },
+    {
+      "id": 6,
+      "name": "Mr. R. Dube",
+      "text": "The pharmacy team at Medicine Shoppe is always helpful. They process medical aid claims quickly and provide excellent medication counseling. Very efficient service.",
+      "rating": 5,
+      "department": "Pharmacy"
+    }
+  ],
+  "news": [
+    {
+      "id": 1,
+      "title": "Baines Intercare Joins International Hospital Federation",
+      "excerpt": "Baines Intercare becomes the first and only member of IHF in Zimbabwe, accessing a global network of healthcare professionals.",
+      "content": "A milestone achievement for Zimbabwean healthcare as Baines Intercare Medical Centre becomes the first and only member of the International Hospital Federation in the country.",
+      "date": "2024-03-15",
+      "image": "https://images.unsplash.com/photo-1538108149393-fbbd81895907?w=600&q=80",
+      "featured": true
+    },
+    {
+      "id": 2,
+      "title": "New MRI Scanner Installation Complete",
+      "excerpt": "State-of-the-art MRI scanning technology now available at Medical Imaging Centre.",
+      "content": "Baines Intercare has completed the installation of a cutting-edge MRI scanner, further enhancing diagnostic capabilities at the Medical Imaging Centre.",
+      "date": "2024-06-20",
+      "image": "https://images.unsplash.com/photo-1516549655169-df83a0774514?w=600&q=80",
+      "featured": false
+    },
+    {
+      "id": 3,
+      "title": "Baines Intercare Launches Online Booking Platform",
+      "excerpt": "Patients can now book appointments online across all departments for a seamless healthcare experience.",
+      "content": "In a move to enhance patient convenience, Baines Intercare Medical Centre has launched a comprehensive online booking platform allowing patients to schedule appointments with specialists across all departments.",
+      "date": "2025-01-10",
+      "image": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80",
+      "featured": false
+    }
+  ],
+  "partners": [
+    {
+      "id": 1,
+      "name": "International Hospital Federation (IHF)",
+      "logo": ""
+    },
+    {
+      "id": 2,
+      "name": "Medical Imaging Centre (MIC)",
+      "logo": ""
+    },
+    {
+      "id": 3,
+      "name": "Medicine Shoppe",
+      "logo": ""
+    },
+    {
+      "id": 4,
+      "name": "Pathology Laboratories (Pathlabs)",
+      "logo": ""
+    }
+  ],
+  "admins": [
+    {
+      "id": 1,
+      "username": "admin",
+      "passwordHash": "$2a$10$zgAg0yET2kSxnYpU1yfLgeIHFxT6bVOcAXxoB6pbKpeshTD8fpR4m",
+      "role": "superadmin",
+      "name": "Administrator"
+    }
+  ],
+  "analytics": {
+    "pageViews": [
+      {
+        "date": "2026-04-01",
+        "views": 258
+      },
+      {
+        "date": "2026-04-02",
+        "views": 240
+      },
+      {
+        "date": "2026-04-03",
+        "views": 346
+      },
+      {
+        "date": "2026-04-04",
+        "views": 63
+      },
+      {
+        "date": "2026-04-05",
+        "views": 197
+      },
+      {
+        "date": "2026-04-06",
+        "views": 160
+      },
+      {
+        "date": "2026-04-07",
+        "views": 415
+      },
+      {
+        "date": "2026-04-08",
+        "views": 247
+      },
+      {
+        "date": "2026-04-09",
+        "views": 415
+      },
+      {
+        "date": "2026-04-10",
+        "views": 322
+      },
+      {
+        "date": "2026-04-11",
+        "views": 187
+      },
+      {
+        "date": "2026-04-12",
+        "views": 196
+      },
+      {
+        "date": "2026-04-13",
+        "views": 216
+      },
+      {
+        "date": "2026-04-14",
+        "views": 313
+      },
+      {
+        "date": "2026-04-15",
+        "views": 22
+      }
+    ],
+    "topPages": [
+      {
+        "page": "/",
+        "views": 1262,
+        "bounce": "45%"
+      },
+      {
+        "page": "/departments",
+        "views": 894,
+        "bounce": "46%"
+      },
+      {
+        "page": "/book",
+        "views": 761,
+        "bounce": "42%"
+      },
+      {
+        "page": "/doctors",
+        "views": 639,
+        "bounce": "32%"
+      },
+      {
+        "page": "/contact",
+        "views": 529,
+        "bounce": "55%"
+      },
+      {
+        "page": "/about",
+        "views": 417,
+        "bounce": "53%"
+      },
+      {
+        "page": "/departments/radiology",
+        "views": 394,
+        "bounce": "33%"
+      },
+      {
+        "page": "/news",
+        "views": 5,
+        "bounce": "41%"
+      },
+      {
+        "page": "/gallery",
+        "views": 4,
+        "bounce": "49%"
+      },
+      {
+        "page": "/about/management",
+        "views": 10,
+        "bounce": "28%"
+      },
+      {
+        "page": "/nonexistent",
+        "views": 1,
+        "bounce": "27%"
+      },
+      {
+        "page": "/events",
+        "views": 5,
+        "bounce": "26%"
+      },
+      {
+        "page": "/careers",
+        "views": 4,
+        "bounce": "33%"
+      }
+    ],
+    "sources": [
+      {
+        "source": "Google Search",
+        "visits": 375
+      },
+      {
+        "source": "Direct",
+        "visits": 288
+      },
+      {
+        "source": "Facebook",
+        "visits": 182
+      },
+      {
+        "source": "WhatsApp",
+        "visits": 53
+      },
+      {
+        "source": "Referral",
+        "visits": 37
+      }
+    ],
+    "bookings": {
+      "total": 1247,
+      "thisMonth": 189,
+      "today": 12,
+      "pending": 34,
+      "confirmed": 142,
+      "completed": 1071
+    },
+    "departments": {
+      "emergency": 46,
+      "radiology": 68,
+      "pharmacy": 54,
+      "dental": 33,
+      "gynaecology": 21,
+      "general-practice": 41,
+      "ophthalmology": 29
+    },
+    "patients": {
+      "total": 8945,
+      "new": 234,
+      "returning": 8711
+    }
+  },
+  "events": [
+    {
+      "id": 1,
+      "title": "Free Community Health Screening",
+      "theme": "Public Health",
+      "description": "Join us for a free health screening event open to all members of the community. Services include blood pressure checks, glucose testing, BMI assessment, and health consultations with our specialists.",
+      "date": "2026-05-15",
+      "dateDisplay": "15 May 2026",
+      "venue": "Baines Intercare Medical Centre",
+      "featured": true,
+      "image": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&q=80",
+      "highlights": [
+        "Blood Pressure Checks",
+        "Glucose Testing",
+        "BMI Assessment",
+        "Free Consultations"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "World Health Day Celebration",
+      "theme": "Global Health Awareness",
+      "description": "Baines Intercare celebrates World Health Day with educational sessions on preventive healthcare, nutrition workshops, and interactive demonstrations on maintaining a healthy lifestyle.",
+      "date": "2026-04-07",
+      "dateDisplay": "7 April 2026",
+      "venue": "Baines Intercare Conference Hall",
+      "featured": true,
+      "image": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80",
+      "highlights": [
+        "Educational Sessions",
+        "Nutrition Workshops",
+        "Lifestyle Demos",
+        "Expert Talks"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Maternal Health Awareness Week",
+      "theme": "Women Health",
+      "description": "A week-long program dedicated to maternal health education featuring prenatal care workshops, safe delivery information sessions, and postnatal care guidance for expectant and new mothers.",
+      "date": "2026-06-01",
+      "dateDisplay": "1 - 7 June 2026",
+      "venue": "Baines Intercare Wellness Centre",
+      "featured": false,
+      "image": "https://images.unsplash.com/photo-1631815588090-d4bfec5b16cb?w=600&q=80",
+      "highlights": [
+        "Prenatal Workshops",
+        "Safe Delivery Sessions",
+        "Postnatal Care",
+        "Expert Consultations"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Medical Innovation Conference 2026",
+      "theme": "Healthcare Technology",
+      "description": "An annual conference bringing together healthcare professionals to discuss the latest innovations in medical technology, diagnostic imaging, and patient care management systems.",
+      "date": "2026-09-20",
+      "dateDisplay": "20 - 22 September 2026",
+      "venue": "Meikles Hotel, Harare",
+      "featured": false,
+      "image": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&q=80",
+      "highlights": [
+        "Medical Tech",
+        "AI in Healthcare",
+        "Digital Diagnostics",
+        "Networking"
+      ]
+    }
+  ],
+  "careers": [
+    {
+      "id": 1,
+      "title": "Registered Nurse — Emergency Department",
+      "type": "Full Time",
+      "department": "Accidents & Emergency",
+      "location": "Harare",
+      "deadline": "2026-05-30",
+      "description": "We are seeking an experienced registered nurse to join our 24/7 Emergency Department. The ideal candidate will have at least 3 years of experience in emergency or critical care nursing.",
+      "requirements": [
+        "Registered with Nurses Council of Zimbabwe",
+        "3+ years emergency nursing experience",
+        "BLS and ACLS certification preferred",
+        "Excellent communication skills"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Radiography Technologist",
+      "type": "Full Time",
+      "department": "Medical Imaging Centre (MIC)",
+      "location": "Harare",
+      "deadline": "2026-06-15",
+      "description": "Join our state-of-the-art Medical Imaging Centre as a Radiography Technologist. You will operate CT, MRI, and X-Ray equipment to produce high-quality diagnostic images.",
+      "requirements": [
+        "Diploma/Degree in Radiography",
+        "Registered with AHPCZ",
+        "Experience with CT and MRI preferred",
+        "Attention to detail"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Dental Assistant",
+      "type": "Full Time",
+      "department": "Dental Care",
+      "location": "Harare",
+      "deadline": "2026-05-25",
+      "description": "We are looking for a skilled dental assistant to support our dental team in providing comprehensive oral healthcare services to our patients.",
+      "requirements": [
+        "Dental Assistant certification",
+        "1+ year experience",
+        "Knowledge of dental procedures",
+        "Patient-oriented approach"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Pharmacist — Medicine Shoppe",
+      "type": "Full Time",
+      "department": "Pharmacy",
+      "location": "Harare",
+      "deadline": "2026-06-01",
+      "description": "An opportunity for a qualified pharmacist to join our Medicine Shoppe pharmacy team, providing pharmaceutical care and medication counseling to patients.",
+      "requirements": [
+        "Bachelor of Pharmacy degree",
+        "Registered with PCAZ",
+        "Medical aid processing experience",
+        "Customer service excellence"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "IT Support Specialist",
+      "type": "Contract",
+      "department": "Administration",
+      "location": "Harare",
+      "deadline": "2026-05-20",
+      "description": "We need an IT specialist to maintain our paper-light technology systems, electronic health records, and network infrastructure across the medical centre.",
+      "requirements": [
+        "IT degree or equivalent",
+        "3+ years healthcare IT experience",
+        "Network administration skills",
+        "EHR systems knowledge"
+      ]
+    }
+  ],
+  "team": [
+    {
+      "id": 1,
+      "name": "Mr. Tino Mtetwa",
+      "title": "Operations Manager",
+      "bio": "Responsible for the overall strategic direction, business development, and management of Baines Intercare Medical Centre. Drives the vision of becoming Sub-Saharan Africas leading integrated healthcare provider.",
+      "image": "/images/1776239860761-37892.jfif",
+      "linkedin": "https://www.linkedin.com/in/tinotenda-mtetwa-516327140/"
+    },
+    {
+      "id": 2,
+      "name": "Mrs. Nyasha Nyamuranga",
+      "title": "Head of Marketing",
+      "bio": "Oversees all marketing operations and ensures the highest standards of delivery. ",
+      "image": "/images/1776239989238-171842.jfif",
+      "linkedin": "https://www.linkedin.com/in/nyasha-nyamuranga-a9b363122/"
+    },
+    {
+      "id": 3,
+      "name": "Fannie Maraidza",
+      "title": "Accounting Officer",
+      "bio": "Manages daily financial operations ensuring seamless service delivery across all departments. ",
+      "image": "/images/1776240108725-320143.jpeg",
+      "linkedin": "https://www.linkedin.com/in/fanie-maraidza-238611224/"
+    },
+    {
+      "id": 4,
+      "name": "Finance Director",
+      "title": "Financial Management",
+      "bio": "Leads financial planning, budgeting, and reporting. Ensures fiscal responsibility while supporting strategic investments in medical technology and infrastructure.",
+      "image": "",
+      "linkedin": ""
+    },
+    {
+      "id": 5,
+      "name": "Head of Nursing",
+      "title": "Nursing Leadership",
+      "bio": "Leads the nursing team, ensuring compassionate patient care and adherence to international nursing standards. Drives continuous professional development for all nursing staff.",
+      "image": "",
+      "linkedin": ""
+    },
+    {
+      "id": 6,
+      "name": "IT Manager",
+      "title": "Digital Innovation",
+      "bio": "Manages the paper-light technology systems and digital infrastructure. Drives innovation in healthcare IT including electronic health records and telemedicine capabilities.",
+      "image": "",
+      "linkedin": ""
+    }
+  ]
+}

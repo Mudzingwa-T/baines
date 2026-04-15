@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Maintenance — Baines Intercare</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:#111827;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem}
+.maint{max-width:500px}.maint img{height:60px;filter:brightness(0) invert(1);margin-bottom:2rem}
+.maint h1{font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:1rem}
+.maint p{color:rgba(255,255,255,.6);line-height:1.7;margin-bottom:1.5rem}
+.maint i.big{font-size:3rem;color:#DC2626;margin-bottom:1.5rem;display:block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+</style></head><body>
+<div class="maint">
+<img src="/images/logo.png" alt="Baines Intercare">
+<i class="fas fa-tools big"></i>
+<h1>Under Maintenance</h1>
+<p><%=data.site.maintenanceMessage||'We are currently performing scheduled maintenance. We will be back online shortly.'%></p>
+<p style="font-size:.85rem">For emergencies, please call <strong style="color:#DC2626"><%=data.site.phone%></strong></p>
+</div>
+</body></html>

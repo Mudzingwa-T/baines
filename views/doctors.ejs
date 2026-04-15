@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+<section class="page-hero hero-doctors"><div class="container">
+<h1>Our Doctors</h1><p>Highly qualified and experienced specialist healthcare providers dedicated to your wellbeing.</p>
+<div class="breadcrumb"><a href="/">Home</a> <i class="fas fa-chevron-right" style="font-size:.5rem;color:rgba(255,255,255,.3)"></i> <span>Doctors</span></div>
+</div></section>
+<section class="section"><div class="container">
+<div class="doctors-grid-fixed">
+<% data.doctors.forEach((doc, i) => { %>
+<div class="doctor-card-fixed reveal" style="transition-delay:<%=i*0.08%>s">
+<div class="doctor-img-fixed">
+<% if(doc.image && !doc.image.includes('undefined')) { %>
+<img src="<%=doc.image%>" alt="<%=doc.name%>" loading="lazy">
+<% } else { %>
+<div class="doctor-img-fallback"><i class="fas fa-user-md"></i><span><%=doc.name.split(' ').map(w=>w[0]).join('')%></span></div>
+<% } %>
+</div>
+<div class="doctor-info-fixed">
+<h3 class="doctor-name"><%=doc.name%></h3>
+<p class="doctor-title"><%=doc.title%></p>
+<p class="doctor-bio-fixed"><%=doc.bio.substring(0,150)%>...</p>
+<div class="doctor-specs"><% doc.specializations.forEach(s => { %><span class="doctor-spec"><%=s%></span><% }) %></div>
+<a href="/book?doctor=<%=encodeURIComponent(doc.name)%>&dept=<%=doc.department%>" class="doctor-book"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+</div>
+</div>
+<% }) %>
+</div>
+</div></section>
+<section class="cta-section"><div class="container reveal"><h2>Need Help Finding the Right Doctor?</h2><p>Our team can help match you with the right specialist for your needs.</p>
+<div class="cta-buttons"><a href="/book" class="cta-btn white"><i class="fas fa-calendar-check"></i> Book Appointment</a><a href="https://wa.me/<%=data.site.whatsapp.replace(/[^0-9]/g,'')%>" target="_blank" class="cta-btn outline"><i class="fab fa-whatsapp"></i> Ask on WhatsApp</a></div></div></section>
+<%- include('partials/footer') %>

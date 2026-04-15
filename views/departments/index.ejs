@@ -1,0 +1,46 @@
+<%- include('../partials/header') %>
+<section class="page-hero hero-departments">
+<div class="container">
+<h1>Our Departments</h1>
+<p>Comprehensive healthcare services under one roof — from diagnostics to treatment and wellness.</p>
+<div class="breadcrumb"><a href="/">Home</a> <i class="fas fa-chevron-right" style="font-size:.5rem;color:rgba(255,255,255,.3)"></i> <span>Departments</span></div>
+</div>
+</section>
+<section class="section">
+<div class="container">
+<div class="dept-grid">
+<% data.departments.forEach((dept, i) => { %>
+<div class="dept-card reveal" style="animation-delay:<%=i*0.08%>s">
+<div class="dept-card-img">
+<img src="<%=dept.image%>" alt="<%=dept.title%>" loading="lazy">
+<div class="dept-card-icon"><i class="fas <%=dept.icon%>"></i></div>
+</div>
+<div class="dept-card-body">
+<h3 class="dept-card-title"><%=dept.title%></h3>
+<p class="dept-card-desc"><%=dept.shortDesc%></p>
+<div class="dept-card-features">
+<% dept.features.slice(0,4).forEach(f => { %>
+<span class="dept-feature-tag"><%=f%></span>
+<% }) %>
+</div>
+<div class="dept-card-actions">
+<a href="/departments/<%=dept.id%>" class="btn-details"><i class="fas fa-info-circle"></i> Learn More</a>
+<% if(dept.bookable){ %><a href="/book?dept=<%=dept.id%>" class="btn-book"><i class="fas fa-calendar-check"></i> Book</a><% } %>
+</div>
+</div>
+</div>
+<% }) %>
+</div>
+</div>
+</section>
+<section class="cta-section">
+<div class="container reveal">
+<h2>Need Help Choosing a Department?</h2>
+<p>Our team is ready to guide you to the right specialist for your needs.</p>
+<div class="cta-buttons">
+<a href="/book" class="cta-btn white"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+<a href="https://wa.me/<%=data.site.whatsapp.replace(/[^0-9]/g,'')%>" target="_blank" class="cta-btn outline"><i class="fab fa-whatsapp"></i> Ask on WhatsApp</a>
+</div>
+</div>
+</section>
+<%- include('../partials/footer') %>

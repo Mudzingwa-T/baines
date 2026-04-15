@@ -1,0 +1,71 @@
+<%- include('partials/header') %>
+<section class="page-hero hero-events"><div class="container">
+<div class="section-badge" style="background:rgba(220,38,38,.2);color:#fff;border:1px solid rgba(220,38,38,.3)"><i class="fas fa-calendar-alt"></i> Events</div>
+<h1>Upcoming Events</h1><p>Connect, learn, and grow at Baines Intercare events.</p>
+<div class="breadcrumb"><a href="/">Home</a> <i class="fas fa-chevron-right" style="font-size:.5rem;color:rgba(255,255,255,.3)"></i> <span>Events</span></div>
+</div></section>
+
+<% const featured=(data.events||[]).find(e=>e.featured); if(featured){ %>
+<section class="section"><div class="container">
+<div class="bpo-featured-event reveal">
+<div class="bpo-featured-img">
+<img src="<%=featured.image%>" alt="<%=featured.title%>">
+<div class="bpo-countdown" id="countdown">
+<div class="bpo-cd-item"><span id="cdDays">--</span><small>Days</small></div>
+<div class="bpo-cd-item"><span id="cdHours">--</span><small>Hours</small></div>
+<div class="bpo-cd-item"><span id="cdMins">--</span><small>Mins</small></div>
+<div class="bpo-cd-item"><span id="cdSecs">--</span><small>Secs</small></div>
+</div>
+</div>
+<div class="bpo-featured-body">
+<div class="bpo-featured-badge"><i class="fas fa-star"></i> Featured</div>
+<h3 class="bpo-featured-title"><%=featured.title%></h3>
+<p class="bpo-featured-theme"><%=featured.theme||''%></p>
+<p class="bpo-featured-desc"><%=featured.description%></p>
+<div class="bpo-featured-meta">
+<div class="bpo-meta-item"><span class="bpo-meta-label">Date</span><strong><i class="fas fa-calendar-alt" style="color:var(--red);margin-right:.3rem"></i><%=featured.dateDisplay%></strong></div>
+<div class="bpo-meta-item"><span class="bpo-meta-label">Venue</span><strong><i class="fas fa-map-marker-alt" style="color:var(--red);margin-right:.3rem"></i><%=featured.venue%></strong></div>
+</div>
+<% if(featured.highlights && featured.highlights.length > 0) { %>
+<ul class="bpo-featured-highlights">
+<% featured.highlights.forEach(h => { %><li><i class="fas fa-check-circle"></i> <%=h%></li><% }) %>
+</ul>
+<% } %>
+<div style="display:flex;gap:.8rem;margin-top:1.2rem;flex-wrap:wrap">
+<a href="/contact" class="bpo-event-btn primary"><i class="fas fa-ticket-alt"></i> Register Interest</a>
+<a href="https://wa.me/<%=data.site.whatsapp.replace(/[^0-9]/g,'')%>" target="_blank" class="bpo-event-btn outline"><i class="fab fa-whatsapp"></i> Enquire</a>
+</div>
+</div>
+</div>
+<script>!function(){const d=new Date('<%=featured.date%>T09:00:00');function u(){const n=new Date,t=d-n;if(t<0)return;const dd=Math.floor(t/864e5),hh=Math.floor(t%864e5/36e5),mm=Math.floor(t%36e5/6e4),ss=Math.floor(t%6e4/1e3);const el=id=>document.getElementById(id);if(el('cdDays'))el('cdDays').textContent=String(dd).padStart(2,'0');if(el('cdHours'))el('cdHours').textContent=String(hh).padStart(2,'0');if(el('cdMins'))el('cdMins').textContent=String(mm).padStart(2,'0');if(el('cdSecs'))el('cdSecs').textContent=String(ss).padStart(2,'0')}u();setInterval(u,1000)}()</script>
+</div></section>
+<% } %>
+
+<!-- More Events -->
+<section class="section section-grey"><div class="container">
+<div class="section-header reveal"><div class="section-badge"><i class="fas fa-calendar"></i> More Events</div><h2 class="section-title">All Events</h2></div>
+<div class="bpo-events-list">
+<% (data.events||[]).filter(e=>!e.featured).forEach((evt,i) => { %>
+<div class="bpo-event-item reveal" style="transition-delay:<%=i*.1%>s">
+<div class="bpo-event-date-box">
+<% const evtDate=new Date(evt.date); %>
+<span class="bpo-event-day"><%=evtDate.getDate()%></span>
+<span class="bpo-event-month"><%=evtDate.toLocaleString('en',{month:'short'})%></span>
+</div>
+<div class="bpo-event-content">
+<h4 class="bpo-event-item-title"><%=evt.title%></h4>
+<p class="bpo-event-item-desc"><%=evt.description.substring(0,120)%>...</p>
+<p class="bpo-event-item-venue"><i class="fas fa-map-marker-alt"></i> <%=evt.venue%></p>
+</div>
+</div>
+<% }) %>
+</div>
+
+<% if(!data.events||data.events.length===0){ %>
+<div style="text-align:center;padding:3rem;color:var(--text-muted)"><i class="fas fa-calendar-alt" style="font-size:2rem;display:block;margin-bottom:.5rem;opacity:.2"></i><p>No upcoming events at this time.</p></div>
+<% } %>
+</div></section>
+
+<section class="cta-section"><div class="container reveal"><h2>Want to Attend an Event?</h2><p>Contact us for registration or more information.</p>
+<div class="cta-buttons"><a href="/contact" class="cta-btn white"><i class="fas fa-envelope"></i> Contact Us</a><a href="https://wa.me/<%=data.site.whatsapp.replace(/[^0-9]/g,'')%>" target="_blank" class="cta-btn outline"><i class="fab fa-whatsapp"></i> WhatsApp</a></div></div></section>
+<%- include('partials/footer') %>

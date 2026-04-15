@@ -1,0 +1,93 @@
+<%- include('partials/header') %>
+<section class="page-hero hero-careers"><div class="container">
+<h1>Careers at Baines Intercare</h1><p>Forge your career with Zimbabwe's flagship healthcare provider. Build something meaningful.</p>
+<div class="breadcrumb"><a href="/">Home</a> <i class="fas fa-chevron-right" style="font-size:.5rem;color:rgba(255,255,255,.3)"></i> <span>Careers</span></div>
+</div></section>
+
+<!-- Tech24-style Intro -->
+<section class="section"><div class="container">
+<div class="t24-careers-intro reveal">
+<div class="t24-intro-icon"><i class="fas fa-heartbeat"></i></div>
+<h2 class="t24-intro-title">Join Our Healthcare Family</h2>
+<p class="t24-intro-desc">We believe our people are our most valuable asset. Join a team dedicated to compassionate patient care, medical innovation, and professional excellence. Your career destination is a click away.</p>
+</div>
+
+<!-- Perks Grid — Tech24 Style -->
+<div class="section-header reveal" style="margin-top:2.5rem"><div class="section-badge"><i class="fas fa-gift"></i> Go Beyond the Paycheck</div><h2 class="section-title" style="font-size:1.6rem">Our Perks That Will Make You Love Your Job</h2></div>
+<div class="t24-perks-grid">
+<% [{i:'fa-graduation-cap',t:'Professional Growth',d:'Continuous training, workshops, and certifications to enhance your career.',c:'#DC2626'},{i:'fa-hand-holding-medical',t:'Healthcare Benefits',d:'Comprehensive medical aid coverage for you and your family.',c:'#059669'},{i:'fa-globe-africa',t:'Global Network',d:'Access to IHF international healthcare network and best practices.',c:'#2563EB'},{i:'fa-users',t:'Team Culture',d:'Collaborative environment alongside Zimbabwe\'s best medical professionals.',c:'#8B5CF6'},{i:'fa-clock',t:'Work-Life Balance',d:'Flexible scheduling and supportive management that values your time.',c:'#F59E0B'},{i:'fa-award',t:'Recognition',d:'Employee recognition programs and career advancement opportunities.',c:'#EC4899'}].forEach((b,idx) => { %>
+<div class="t24-perk-card reveal" style="transition-delay:<%=idx*.08%>s">
+<div class="t24-perk-icon" style="background:<%=b.c%>15;color:<%=b.c%>"><i class="fas <%=b.i%>"></i></div>
+<h4 class="t24-perk-title"><%=b.t%></h4>
+<p class="t24-perk-desc"><%=b.d%></p>
+</div>
+<% }) %>
+</div>
+</div></section>
+
+<!-- Job Listings — Tech24 Accordion Style -->
+<section class="section section-grey"><div class="container">
+<div class="section-header reveal"><div class="section-badge"><i class="fas fa-briefcase"></i> Open Positions</div><h2 class="section-title">Current Vacancies</h2><p class="section-desc">Click on any position to learn more and apply.</p></div>
+
+<% if(data.careers && data.careers.length > 0) { %>
+<div class="t24-jobs-list">
+<% data.careers.forEach((job,i) => { %>
+<div class="t24-job-card reveal" style="transition-delay:<%=i*.08%>s">
+<div class="t24-job-header">
+<div class="t24-job-header-left">
+<div class="t24-job-icon"><i class="fas fa-briefcase-medical"></i></div>
+<div>
+<h3 class="t24-job-title"><%=job.title%></h3>
+<div class="t24-job-meta">
+<span><i class="fas fa-hospital"></i> <%=job.department%></span>
+<span><i class="fas fa-map-marker-alt"></i> <%=job.location%></span>
+</div>
+</div>
+</div>
+<div class="t24-job-header-right">
+<span class="t24-job-type-badge"><%=job.type%></span>
+<i class="fas fa-chevron-down t24-job-chevron"></i>
+</div>
+</div>
+<div class="t24-job-body">
+<p class="t24-job-desc"><%=job.description%></p>
+<% if(job.requirements && job.requirements.length > 0) { %>
+<div class="t24-job-reqs">
+<strong><i class="fas fa-clipboard-check"></i> Requirements</strong>
+<div class="t24-job-tags"><% job.requirements.forEach(r => { %><span class="t24-job-tag"><i class="fas fa-check"></i> <%=r%></span><% }) %></div>
+</div>
+<% } %>
+<p class="t24-job-deadline"><i class="fas fa-clock"></i> Deadline: <strong><%=job.deadline%></strong></p>
+<div class="t24-job-actions">
+<a href="/contact" class="t24-apply-btn"><i class="fas fa-paper-plane"></i> Apply Now</a>
+<a href="https://wa.me/<%=data.site.whatsapp.replace(/[^0-9]/g,'')%>?text=Hello, I am interested in the <%=encodeURIComponent(job.title)%> position." target="_blank" class="t24-wa-apply-btn"><i class="fab fa-whatsapp"></i> Apply via WhatsApp</a>
+</div>
+</div>
+</div>
+<% }) %>
+</div>
+<% } else { %>
+<div class="t24-no-jobs reveal">
+<div class="t24-no-jobs-icon"><i class="fas fa-briefcase"></i></div>
+<h3>No Current Vacancies</h3>
+<p>We don't have any openings right now, but we're always interested in talented healthcare professionals. Send your CV to <strong><%=data.site.email%></strong></p>
+</div>
+<% } %>
+</div></section>
+
+<!-- CTA — Send CV -->
+<section class="section"><div class="container">
+<div class="reveal" style="background:linear-gradient(135deg,var(--dark) 0%,var(--dark-800) 100%);border-radius:16px;padding:3rem;text-align:center;position:relative;overflow:hidden">
+<div style="position:absolute;top:-30%;right:-5%;width:300px;height:300px;border-radius:50%;background:rgba(220,38,38,.08)"></div>
+<div style="position:absolute;bottom:-20%;left:-5%;width:200px;height:200px;border-radius:50%;background:rgba(220,38,38,.05)"></div>
+<div style="position:relative;z-index:2">
+<h2 style="font-family:var(--font);font-size:1.8rem;font-weight:800;color:#fff;margin-bottom:.6rem">Don't See Your Role?</h2>
+<p style="color:rgba(255,255,255,.6);margin-bottom:1.5rem;max-width:500px;margin-left:auto;margin-right:auto">We're always looking for exceptional talent. Send your CV and let us know how you can contribute to our mission.</p>
+<div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+<a href="mailto:<%=data.site.email%>?subject=Career Inquiry — Baines Intercare" style="display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 2rem;background:var(--red);color:#fff;border-radius:50px;font-weight:700"><i class="fas fa-envelope"></i> Send Your CV</a>
+<a href="https://wa.me/<%=data.site.whatsapp.replace(/[^0-9]/g,'')%>?text=Hello, I would like to inquire about career opportunities at Baines Intercare." target="_blank" style="display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 2rem;border:2px solid rgba(255,255,255,.3);color:#fff;border-radius:50px;font-weight:700"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+</div>
+</div>
+</div>
+</div></section>
+<%- include('partials/footer') %>

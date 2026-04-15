@@ -1,0 +1,62 @@
+<!-- Footer -->
+<footer class="site-footer">
+<div class="footer-wave"><svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,40 C360,100 720,0 1080,60 C1260,80 1380,40 1440,50 L1440,100 L0,100 Z" fill="currentColor"/></svg></div>
+<div class="container">
+<div class="footer-grid">
+<div class="footer-col footer-about">
+<div class="footer-logo-wrap" style="padding:.4rem .7rem"><img src="/images/logo.png" alt="<%=data.site.name%>" style="height:36px"></div>
+<p><%=data.site.description.substring(0,160)%>...</p>
+<div class="footer-social">
+<a href="<%=data.site.facebook%>" target="_blank"><i class="fab fa-facebook-f"></i></a>
+<a href="<%=data.site.twitter%>" target="_blank"><i class="fab fa-x-twitter"></i></a>
+<a href="<%=data.site.linkedin%>" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+<a href="<%=data.site.instagram%>" target="_blank"><i class="fab fa-instagram"></i></a>
+<a href="https://wa.me/<%=data.site.whatsapp.replace(/[^0-9]/g,'')%>" target="_blank" class="wa"><i class="fab fa-whatsapp"></i></a>
+</div>
+</div>
+<div class="footer-col"><h4>Quick Links</h4><ul>
+<li><a href="/"><i class="fas fa-chevron-right" style="font-size:.5rem"></i> Home</a></li>
+<li><a href="/about"><i class="fas fa-chevron-right" style="font-size:.5rem"></i> About Us</a></li>
+<li><a href="/departments"><i class="fas fa-chevron-right" style="font-size:.5rem"></i> Departments</a></li>
+<li><a href="/doctors"><i class="fas fa-chevron-right" style="font-size:.5rem"></i> Our Doctors</a></li>
+<li><a href="/book"><i class="fas fa-chevron-right" style="font-size:.5rem"></i> Book Appointment</a></li>
+<li><a href="/news"><i class="fas fa-chevron-right" style="font-size:.5rem"></i> News</a></li>
+<li><a href="/events"><i class="fas fa-chevron-right" style="font-size:.5rem"></i> Events</a></li>
+<li><a href="/careers"><i class="fas fa-chevron-right" style="font-size:.5rem"></i> Careers</a></li>
+<li><a href="/contact"><i class="fas fa-chevron-right" style="font-size:.5rem"></i> Contact</a></li>
+</ul></div>
+<div class="footer-col"><h4>Departments</h4><ul>
+<% data.departments.slice(0,7).forEach(dept => { %><li><a href="/departments/<%=dept.id%>"><i class="fas fa-chevron-right" style="font-size:.5rem"></i> <%=dept.title%></a></li><% }) %>
+</ul></div>
+<div class="footer-col"><h4>Contact Info</h4>
+<ul class="contact-list">
+<li><i class="fas fa-map-marker-alt"></i> <%=data.site.address%></li>
+<li><i class="fas fa-envelope"></i> <%=data.site.email%></li>
+<li><i class="fas fa-phone-alt"></i> <%=data.site.phone%></li>
+<li><i class="fab fa-whatsapp"></i> <%=data.site.whatsapp%></li>
+<li><i class="fas fa-clock"></i> <%=data.site.openingHours||'24/7 Emergency'%></li>
+</ul>
+<div class="footer-emergency"><i class="fas fa-ambulance"></i><div><small>Emergency Hotline</small><strong><%=data.site.emergencyNumber||data.site.phone%></strong></div></div>
+</div>
+</div>
+<div class="footer-bottom">
+<p>&copy; <%=new Date().getFullYear()%> <%=data.site.fullName%>. All rights reserved. <em>"<%=data.site.tagline%>"</em></p>
+<p class="developer-credit">Developed by <a href="<%=data.site.developerUrl%>" target="_blank" class="dev-link"><strong><%=data.site.developerCredit%></strong></a></p>
+</div></div></footer>
+
+<a href="https://wa.me/<%=data.site.whatsapp.replace(/[^0-9]/g,'')%>?text=Hello%20Baines%20Intercare" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i><span class="wa-tooltip">Chat with us!</span></a>
+
+<div class="livechat-widget" id="livechat">
+<button class="livechat-toggle" id="chatToggle"><i class="fas fa-comments" id="chatIcon"></i></button>
+<div class="livechat-window" id="chatWindow">
+<div class="chat-header"><div class="chat-header-info"><div class="chat-avatar"><i class="fas fa-robot"></i></div><div><strong>Baines AI Assistant</strong><small><span style="display:inline-block;width:7px;height:7px;background:#22c55e;border-radius:50%;margin-right:4px;animation:pulse 2s infinite"></span>Online — Instant replies</small></div></div><button class="chat-close" id="chatClose"><i class="fas fa-times"></i></button></div>
+<div class="chat-body" id="chatBody">
+<div class="chat-msg bot" style="animation:chatMsgIn .4s ease"><div class="chat-bubble">👋 Welcome to <strong>Baines Intercare</strong>! I'm your AI assistant, trained on everything about our medical centre.</div><small>Baines AI · Now</small></div>
+<div class="chat-msg bot" style="animation:chatMsgIn .4s ease .3s both"><div class="chat-bubble">Ask me about <strong>bookings, doctors, departments, directions, hours, medical aid</strong> — anything at all! 🏥</div><small>Baines AI · Now</small></div>
+</div>
+<div class="chat-form"><div class="chat-input-group"><input type="text" id="chatMsg" placeholder="Ask me anything..." class="chat-input"><button id="chatSend" class="chat-send"><i class="fas fa-paper-plane"></i></button></div></div>
+</div></div>
+
+<button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
+<script src="/js/main.js"></script>
+</body></html>

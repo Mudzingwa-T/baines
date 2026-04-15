@@ -1,0 +1,73 @@
+<%- include('../partials/header') %>
+<section class="page-hero" style="background:linear-gradient(135deg, rgba(17,24,39,.88), rgba(220,38,38,.15)), url('<%=dept.image%>') center/cover">
+<div class="container">
+<div class="section-badge" style="background:rgba(220,38,38,.2);color:#fff;border:1px solid rgba(220,38,38,.3)"><i class="fas <%=dept.icon%>"></i> Department</div>
+<h1><%=dept.title%></h1>
+<p><%=dept.shortDesc%></p>
+<div class="breadcrumb"><a href="/">Home</a> <i class="fas fa-chevron-right" style="font-size:.5rem;color:rgba(255,255,255,.3)"></i> <a href="/departments">Departments</a> <i class="fas fa-chevron-right" style="font-size:.5rem;color:rgba(255,255,255,.3)"></i> <span><%=dept.title%></span></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="book-grid">
+<div class="reveal-left">
+<h2 style="font-family:var(--font);font-size:1.6rem;font-weight:800;margin-bottom:1rem">About This Department</h2>
+<p style="color:var(--text-muted);line-height:1.8;margin-bottom:1.5rem;font-size:.95rem"><%=dept.description%></p>
+
+<h3 style="font-family:var(--font);font-size:1.1rem;margin-bottom:1rem">Services & Features</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:2rem">
+<% dept.features.forEach(f => { %>
+<div style="display:flex;align-items:center;gap:.6rem;padding:.6rem .8rem;background:var(--bg);border-radius:8px;border:1px solid var(--border)">
+<i class="fas fa-check-circle" style="color:var(--red);font-size:.85rem"></i>
+<span style="font-size:.88rem;font-weight:500"><%=f%></span>
+</div>
+<% }) %>
+</div>
+
+<h3 style="font-family:var(--font);font-size:1.1rem;margin-bottom:1rem">Available Doctors</h3>
+<div style="display:grid;gap:.8rem;margin-bottom:1.5rem">
+<% data.doctors.filter(d=>d.department===dept.id).forEach(doc => { %>
+<div style="display:flex;align-items:center;gap:1rem;padding:1rem;background:var(--bg);border-radius:var(--r);border:1px solid var(--border)">
+<img src="<%=doc.image%>" alt="<%=doc.name%>" style="width:60px;height:60px;border-radius:50%;object-fit:cover">
+<div style="flex:1">
+<strong style="font-size:.92rem"><%=doc.name%></strong>
+<p style="font-size:.8rem;color:var(--red);font-weight:600"><%=doc.title%></p>
+</div>
+<a href="/book?dept=<%=dept.id%>&doctor=<%=encodeURIComponent(doc.name)%>" style="padding:.4rem 1rem;background:var(--red);color:#fff;border-radius:50px;font-size:.78rem;font-weight:700">Book</a>
+</div>
+<% }) %>
+<% if(data.doctors.filter(d=>d.department===dept.id).length===0){ %>
+<p style="color:var(--text-muted);font-size:.9rem">Contact us for available specialists in this department.</p>
+<% } %>
+</div>
+</div>
+
+<div class="reveal-right">
+<div style="background:var(--white);border-radius:var(--r);padding:1.5rem;box-shadow:var(--shadow-lg);border:1px solid var(--border);position:sticky;top:100px">
+<div style="text-align:center;margin-bottom:1.5rem">
+<div style="width:70px;height:70px;background:var(--red);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto .8rem;font-size:1.8rem"><i class="fas <%=dept.icon%>"></i></div>
+<h3 style="font-family:var(--font);font-size:1.1rem">Book an Appointment</h3>
+<p style="color:var(--text-muted);font-size:.85rem">Schedule your visit to <%=dept.title%></p>
+</div>
+<% if(dept.bookable){ %>
+<a href="/book?dept=<%=dept.id%>" style="display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem;background:var(--red);color:#fff;border-radius:8px;font-weight:700;font-size:.95rem;margin-bottom:.8rem"><i class="fas fa-calendar-check"></i> Book Now</a>
+<% } %>
+<a href="https://wa.me/<%=data.site.whatsapp.replace(/[^0-9]/g,'')%>?text=Hello,%20I%20would%20like%20to%20inquire%20about%20<%=encodeURIComponent(dept.title)%>" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem;background:#25D366;color:#fff;border-radius:8px;font-weight:700;font-size:.95rem;margin-bottom:.8rem"><i class="fab fa-whatsapp"></i> WhatsApp Inquiry</a>
+<a href="tel:<%=data.site.phone%>" style="display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem;background:var(--dark);color:#fff;border-radius:8px;font-weight:700;font-size:.95rem"><i class="fas fa-phone-alt"></i> Call Now</a>
+
+<div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border)">
+<h4 style="font-size:.85rem;margin-bottom:.8rem">Contact Information</h4>
+<div style="font-size:.82rem;color:var(--text-muted);display:flex;flex-direction:column;gap:.5rem">
+<span><i class="fas fa-map-marker-alt" style="color:var(--red);width:16px"></i> <%=data.site.address%></span>
+<span><i class="fas fa-phone-alt" style="color:var(--red);width:16px"></i> <%=data.site.phone%></span>
+<span><i class="fas fa-envelope" style="color:var(--red);width:16px"></i> <%=data.site.email%></span>
+<span><i class="fas fa-clock" style="color:var(--red);width:16px"></i> <%=data.site.openingHours||'24/7 Emergency'%></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<%- include('../partials/footer') %>

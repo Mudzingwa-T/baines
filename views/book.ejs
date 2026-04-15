@@ -1,0 +1,113 @@
+<%- include('partials/header') %>
+<section class="page-hero hero-book">
+<div class="container">
+<h1>Book an Appointment</h1>
+<p>Schedule your visit with our specialist healthcare professionals online.</p>
+<div class="breadcrumb"><a href="/">Home</a> <i class="fas fa-chevron-right" style="font-size:.5rem;color:rgba(255,255,255,.3)"></i> <span>Book Appointment</span></div>
+</div>
+</section>
+<section class="section">
+<div class="container">
+<% if(success) { %>
+<div class="success-msg" style="max-width:600px;margin:0 auto">
+<i class="fas fa-check-circle"></i>
+<h3>Appointment Request Submitted!</h3>
+<p style="opacity:.9;margin-bottom:1rem">Thank you for booking with Baines Intercare. Our team will confirm your appointment within 24 hours via phone or email.</p>
+<div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+<a href="/" style="padding:.5rem 1.5rem;background:rgba(255,255,255,.2);color:#fff;border-radius:50px;font-weight:600;font-size:.85rem">Back to Home</a>
+<a href="/departments" style="padding:.5rem 1.5rem;background:#fff;color:var(--green);border-radius:50px;font-weight:600;font-size:.85rem">View Departments</a>
+</div>
+</div>
+<% } else { %>
+<div class="book-grid">
+<div class="book-form reveal">
+<h2><i class="fas fa-calendar-check" style="color:var(--red)"></i> Book Your Appointment</h2>
+<p>Fill in the form below and our team will confirm your booking.</p>
+<form action="/book" method="POST">
+<input type="hidden" name="_hp_trap" value="">
+<div class="form-row">
+<div class="form-group"><label>Full Name *</label><input type="text" name="patientName" required placeholder="John Doe"></div>
+<div class="form-group"><label>Email Address *</label><input type="email" name="patientEmail" required placeholder="john@email.com"></div>
+</div>
+<div class="form-row">
+<div class="form-group"><label>Phone Number *</label><input type="tel" name="patientPhone" required placeholder="+263 7XX XXX XXX"></div>
+<div class="form-group"><label>Medical Aid (if any)</label><input type="text" name="medicalAid" placeholder="e.g. CIMAS, PSMAS"></div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Department *</label>
+<select name="department" id="bookDept" required>
+<option value="">Select Department</option>
+<% data.departments.filter(d=>d.bookable).forEach(d => { %>
+<option value="<%=d.id%>" <%=dept===d.id?'selected':''%>><%=d.title%></option>
+<% }) %>
+</select>
+</div>
+<div class="form-group">
+<label>Preferred Doctor</label>
+<select name="doctor" id="bookDoctor">
+<option value="">Any Available Doctor</option>
+<% data.doctors.forEach(d => { %>
+<option value="<%=d.name%>" <%=doctor===d.name?'selected':''%>><%=d.name%> — <%=d.title%></option>
+<% }) %>
+</select>
+</div>
+</div>
+<div class="form-row">
+<div class="form-group"><label>Preferred Date *</label><input type="date" name="preferredDate" required min="<%=new Date().toISOString().split('T')[0]%>"></div>
+<div class="form-group">
+<label>Preferred Time *</label>
+<select name="preferredTime" required>
+<option value="">Select Time</option>
+<option value="08:00">8:00 AM</option>
+<option value="08:30">8:30 AM</option>
+<option value="09:00">9:00 AM</option>
+<option value="09:30">9:30 AM</option>
+<option value="10:00">10:00 AM</option>
+<option value="10:30">10:30 AM</option>
+<option value="11:00">11:00 AM</option>
+<option value="11:30">11:30 AM</option>
+<option value="12:00">12:00 PM</option>
+<option value="13:00">1:00 PM</option>
+<option value="13:30">1:30 PM</option>
+<option value="14:00">2:00 PM</option>
+<option value="14:30">2:30 PM</option>
+<option value="15:00">3:00 PM</option>
+<option value="15:30">3:30 PM</option>
+<option value="16:00">4:00 PM</option>
+<option value="16:30">4:30 PM</option>
+</select>
+</div>
+</div>
+<div class="form-group"><label>Reason for Visit</label><textarea name="reason" rows="3" placeholder="Briefly describe your symptoms or reason for visit..."></textarea></div>
+<button type="submit" class="btn-submit"><i class="fas fa-calendar-check"></i> Submit Booking Request</button>
+</form>
+</div>
+<div class="book-info reveal-right">
+<h3>Why Book With Us?</h3>
+<div class="book-feature">
+<div class="book-feature-icon"><i class="fas fa-bolt"></i></div>
+<div><h4>Quick Confirmation</h4><p>Receive booking confirmation within 24 hours via phone or email.</p></div>
+</div>
+<div class="book-feature">
+<div class="book-feature-icon"><i class="fas fa-user-md"></i></div>
+<div><h4>Choose Your Doctor</h4><p>Select from our experienced specialist doctors across all departments.</p></div>
+</div>
+<div class="book-feature">
+<div class="book-feature-icon"><i class="fas fa-shield-alt"></i></div>
+<div><h4>Medical Aid Accepted</h4><p>We accept major medical aid societies including CIMAS, PSMAS, and more.</p></div>
+</div>
+<div class="book-feature">
+<div class="book-feature-icon" style="background:#25D366"><i class="fab fa-whatsapp"></i></div>
+<div><h4>WhatsApp Booking</h4><p>Prefer WhatsApp? <a href="https://wa.me/<%=data.site.whatsapp.replace(/[^0-9]/g,'')%>?text=Hello,%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" style="color:#25D366;font-weight:700">Chat with us now</a></p></div>
+</div>
+<div class="book-feature">
+<div class="book-feature-icon" style="background:var(--dark)"><i class="fas fa-phone-alt"></i></div>
+<div><h4>Call to Book</h4><p>Phone: <a href="tel:<%=data.site.phone%>" style="color:var(--red);font-weight:700"><%=data.site.phone%></a></p></div>
+</div>
+</div>
+</div>
+<% } %>
+</div>
+</section>
+<%- include('partials/footer') %>

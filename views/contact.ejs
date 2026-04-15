@@ -1,0 +1,70 @@
+<%- include('partials/header') %>
+<section class="page-hero hero-contact">
+<div class="container">
+<h1>Contact Us</h1>
+<p>Get in touch with Baines Intercare Medical Centre. We're here to help.</p>
+<div class="breadcrumb"><a href="/">Home</a> <i class="fas fa-chevron-right" style="font-size:.5rem;color:rgba(255,255,255,.3)"></i> <span>Contact</span></div>
+</div>
+</section>
+<section class="section">
+<div class="container">
+<div class="contact-grid">
+<div class="reveal-left">
+<h2 style="font-family:var(--font);font-size:1.5rem;font-weight:800;margin-bottom:1.5rem">Get In Touch</h2>
+<div class="contact-info-card">
+<div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+<div><h4>Visit Us</h4><p><%=data.site.address%></p><p><%=data.site.poBox||''%></p></div>
+</div>
+<div class="contact-info-card">
+<div class="contact-info-icon"><i class="fas fa-phone-alt"></i></div>
+<div><h4>Call Us</h4><p><a href="tel:<%=data.site.phone%>"><%=data.site.phone%></a></p><p><a href="tel:<%=data.site.phone2||''%>"><%=data.site.phone2||''%></a></p></div>
+</div>
+<div class="contact-info-card">
+<div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+<div><h4>Email Us</h4><p><a href="mailto:<%=data.site.email%>"><%=data.site.email%></a></p></div>
+</div>
+<div class="contact-info-card" style="border-color:#25D366">
+<div class="contact-info-icon" style="background:#25D366"><i class="fab fa-whatsapp"></i></div>
+<div><h4>WhatsApp</h4><p><a href="https://wa.me/<%=data.site.whatsapp.replace(/[^0-9]/g,'')%>" target="_blank" style="color:#25D366"><%=data.site.whatsapp%></a></p></div>
+</div>
+<div class="contact-info-card">
+<div class="contact-info-icon" style="background:var(--dark)"><i class="fas fa-clock"></i></div>
+<div><h4>Operating Hours</h4><p><%=data.site.openingHours||'24/7 Emergency Services'%></p></div>
+</div>
+<!-- Map -->
+<div style="border-radius:var(--r);overflow:hidden;margin-top:1rem;border:1px solid var(--border)">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3798.4!2d31.048!3d-17.824!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s15+Baines+Avenue+Harare+Zimbabwe!5e0!3m2!1sen!2szw!4v1" width="100%" height="250" style="border:0" allowfullscreen="" loading="lazy"></iframe>
+</div>
+</div>
+<div class="reveal-right">
+<div class="book-form">
+<h2><i class="fas fa-paper-plane" style="color:var(--red)"></i> Send Us a Message</h2>
+<p>Fill in the form below and we'll get back to you as soon as possible.</p>
+<form id="contactForm">
+<input type="hidden" name="_hp_trap" value="">
+<div class="form-row">
+<div class="form-group"><label>Full Name *</label><input type="text" name="name" required placeholder="Your full name"></div>
+<div class="form-group"><label>Email *</label><input type="email" name="email" required placeholder="your@email.com"></div>
+</div>
+<div class="form-row">
+<div class="form-group"><label>Phone</label><input type="tel" name="phone" placeholder="+263 7XX XXX XXX"></div>
+<div class="form-group">
+<label>Subject</label>
+<select name="subject">
+<option value="General Enquiry">General Enquiry</option>
+<option value="Appointment">Appointment</option>
+<option value="Feedback">Feedback</option>
+<option value="Complaint">Complaint</option>
+<option value="Partnership">Partnership</option>
+</select>
+</div>
+</div>
+<div class="form-group"><label>Message *</label><textarea name="message" rows="5" required placeholder="How can we help you?"></textarea></div>
+<button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+<%- include('partials/footer') %>
